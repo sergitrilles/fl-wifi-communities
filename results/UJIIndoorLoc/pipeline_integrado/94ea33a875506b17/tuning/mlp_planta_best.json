@@ -1,0 +1,15 @@
+{
+  "modelo": "mlp",
+  "tarea": "planta",
+  "metrica": "FDR",
+  "sentido": "maximize",
+  "score_val": 0.9467680608365019,
+  "n_pruebas": 20,
+  "segundos": 22.60590060800314,
+  "params": {
+    "hidden": "512-256",
+    "dropout": 0.1,
+    "lr": 0.0007717989399749867,
+    "epochs": 100
+  }
+}

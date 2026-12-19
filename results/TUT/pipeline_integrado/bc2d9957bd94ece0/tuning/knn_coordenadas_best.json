@@ -1,0 +1,14 @@
+{
+  "modelo": "knn",
+  "tarea": "coordenadas",
+  "metrica": "RMSE",
+  "sentido": "minimize",
+  "score_val": 9.296628467895479,
+  "n_pruebas": 36,
+  "segundos": 9.265025910921395,
+  "params": {
+    "k": 3,
+    "p": 2,
+    "weights": "distance"
+  }
+}

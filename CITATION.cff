@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Code for: Federated and Cluster-Aware Wi-Fi Fingerprinting: Spatial Communities for Indoor Localization With Heterogeneous Devices"
+type: software
+authors:
+  - family-names: Trilles
+    given-names: Sergi
+    affiliation: "Institute of New Imaging Technologies, Universitat Jaume I"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-19
+keywords:
+  - indoor positioning
+  - Wi-Fi fingerprinting
+  - federated learning
+  - clustering
+repository-code: "https://github.com/sergitrilles/fl-wifi-communities"

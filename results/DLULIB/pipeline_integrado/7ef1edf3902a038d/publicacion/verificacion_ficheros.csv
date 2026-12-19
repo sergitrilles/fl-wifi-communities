@@ -1,0 +1,5 @@
+fichero,bytes,sha256,coincide
+Training_DLULIB_Floor1_All_20.xlsx,720460,4ee1aad1320f4231…,True
+Training_DLULIB_Floor2_All_20.xlsx,447538,af66d8afd18d0cfa…,True
+Testing_DLULIB_Floor1.xlsx,340590,fd66597f3679cc2f…,True
+Testing_DLULIB_Floor2.xlsx,212170,0265f350ed53a648…,True

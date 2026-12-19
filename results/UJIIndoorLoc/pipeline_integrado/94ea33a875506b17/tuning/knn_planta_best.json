@@ -1,0 +1,14 @@
+{
+  "modelo": "knn",
+  "tarea": "planta",
+  "metrica": "FDR",
+  "sentido": "maximize",
+  "score_val": 0.9220532319391636,
+  "n_pruebas": 36,
+  "segundos": 3.921418122947216,
+  "params": {
+    "k": 1,
+    "p": 2,
+    "weights": "uniform"
+  }
+}

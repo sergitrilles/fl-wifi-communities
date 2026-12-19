@@ -1,0 +1,15 @@
+{
+  "modelo": "knn",
+  "tarea": "planta",
+  "metrica": "FDR",
+  "sentido": "maximize",
+  "score_val": 0.9220532319391636,
+  "n_pruebas": 1,
+  "segundos": 0.1484138269443065,
+  "params": {
+    "k": 1,
+    "p": 2,
+    "weights": "uniform"
+  },
+  "nota": "KNN distribuido = KNN global: se reutiliza la configuraci\u00f3n centralizada"
+}

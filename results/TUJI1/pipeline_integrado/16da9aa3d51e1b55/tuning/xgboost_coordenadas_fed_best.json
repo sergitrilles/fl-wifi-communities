@@ -1,0 +1,18 @@
+{
+  "modelo": "xgboost",
+  "tarea": "coordenadas",
+  "metrica": "RMSE",
+  "sentido": "minimize",
+  "score_val": 3.2166923180410705,
+  "n_pruebas": 15,
+  "segundos": 23.170348840998486,
+  "params": {
+    "max_depth": 10,
+    "learning_rate": 0.06986917268258294,
+    "colsample_bytree": 0.5616484559018755,
+    "subsample": 0.6195228565098536,
+    "min_child_weight": 6,
+    "reg_lambda": 3.3061284734407774,
+    "local_rounds": 2
+  }
+}

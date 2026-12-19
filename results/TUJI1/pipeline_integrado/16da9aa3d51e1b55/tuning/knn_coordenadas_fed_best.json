@@ -1,0 +1,15 @@
+{
+  "modelo": "knn",
+  "tarea": "coordenadas",
+  "metrica": "RMSE",
+  "sentido": "minimize",
+  "score_val": 3.526440946574424,
+  "n_pruebas": 1,
+  "segundos": 1.3671384160406888,
+  "params": {
+    "k": 7,
+    "p": 1,
+    "weights": "distance"
+  },
+  "nota": "KNN distribuido = KNN global: se reutiliza la configuraci\u00f3n centralizada"
+}

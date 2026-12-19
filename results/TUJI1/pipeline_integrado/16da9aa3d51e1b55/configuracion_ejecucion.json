@@ -1,0 +1,172 @@
+{
+  "version_pipeline": "integrado-v1",
+  "dataset_sha256": "325d3ce2981ea372e9d8ea7d4c672bfbef0ee67bc78427c21c30615d7f5e719f",
+  "clusters_sha256": "57d7f94ae9259f56eb4e0d186daf3b5481282f943ad88cfb0a6c449c15857896",
+  "seed": 42,
+  "modelos": [
+    "knn",
+    "xgboost",
+    "mlp"
+  ],
+  "tareas": [
+    "coordenadas"
+  ],
+  "estrategias": [
+    "CG",
+    "FG",
+    "CC",
+    "FC"
+  ],
+  "K": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "rssi_no_detectado": 100,
+  "rssi_imputado": -110,
+  "router": {
+    "n_estimators": 200,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "min_muestras_cluster": 10,
+  "evaluar_test_barrido": true,
+  "n_trials": {
+    "xgboost": 25,
+    "mlp": 20
+  },
+  "timeout_tuning": null,
+  "knn_grid": {
+    "k": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      15,
+      21,
+      31
+    ],
+    "p": [
+      1,
+      2
+    ],
+    "weights": [
+      "uniform",
+      "distance"
+    ]
+  },
+  "xgb": {
+    "n_estimators": [
+      200,
+      800,
+      100
+    ],
+    "max_depth": [
+      4,
+      10
+    ],
+    "learning_rate": [
+      0.03,
+      0.2
+    ],
+    "colsample_bytree": [
+      0.3,
+      0.8
+    ],
+    "subsample": [
+      0.6,
+      1.0
+    ],
+    "min_child_weight": [
+      1,
+      10
+    ],
+    "reg_lambda": [
+      0.5,
+      10.0
+    ]
+  },
+  "mlp": {
+    "hidden": [
+      "256-128",
+      "128-64",
+      "512-256",
+      "256-128-64"
+    ],
+    "dropout": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "lr": [
+      0.0003,
+      0.003
+    ],
+    "epochs": [
+      100,
+      200,
+      300
+    ]
+  },
+  "mlp_batch": 128,
+  "mlp_weight_decay": 1e-05,
+  "mlp_backend": "auto",
+  "torch_disponible": true,
+  "torch_device": "cuda",
+  "xgb_device": "cpu",
+  "xgb_tree_method": "hist",
+  "target_gpu": 1,
+  "cliente": "Device_ID",
+  "fed_mlp_rondas": 40,
+  "fed_mlp_epocas": 2,
+  "fed_xgb_ciclos": 12,
+  "n_trials_fed": {
+    "xgboost": 15,
+    "mlp": 12
+  },
+  "xgb_fed": {
+    "max_depth": [
+      4,
+      10
+    ],
+    "learning_rate": [
+      0.03,
+      0.3
+    ],
+    "local_rounds": [
+      1,
+      2
+    ]
+  },
+  "mlp_fed": {
+    "hidden": [
+      "256-128",
+      "128-64",
+      "512-256",
+      "256-128-64"
+    ],
+    "dropout": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "lr": [
+      0.0003,
+      0.003
+    ],
+    "agregacion": [
+      "uniforme",
+      "muestras"
+    ]
+  }
+}

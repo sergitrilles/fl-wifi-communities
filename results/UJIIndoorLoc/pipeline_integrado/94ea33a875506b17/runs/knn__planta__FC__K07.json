@@ -1,0 +1,88 @@
+{
+  "modelo": "knn",
+  "tarea": "planta",
+  "estrategia": "FC",
+  "K": 7,
+  "params": {
+    "k": 1,
+    "p": 2,
+    "weights": "uniform"
+  },
+  "t_fit_s": 0.2296563177369535,
+  "n_modelos": 7,
+  "n_train_min": 20,
+  "n_train_max": 320,
+  "tam_comunidades_train": [
+    184,
+    320,
+    263,
+    59,
+    225,
+    242,
+    20
+  ],
+  "n_clientes": 3.142857142857143,
+  "mejor_ronda": null,
+  "mejor_ronda_por_comunidad": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "t_pred_ms_val": 0.0946806733117584,
+  "t_pred_ms": 0.07340664614147786,
+  "val": {
+    "FDR": 0.9201520912547528,
+    "BalAcc": 0.9136700100740222,
+    "F1_macro": 0.9181632290184922,
+    "F1_weighted": 0.9194244587292916,
+    "MAE_planta": 0.07984790874524715,
+    "Acc_pm1_planta": 1.0,
+    "Recall_P0": 0.9792387543252595,
+    "Recall_P1": 0.8481012658227848,
+    "N": 526,
+    "_confusion": [
+      [
+        283,
+        6
+      ],
+      [
+        36,
+        201
+      ]
+    ],
+    "FDR_ruteo_oraculo": 0.9011406844106464,
+    "Cobertura": 1.0,
+    "Router_acc": 0.9068441064638784,
+    "Router_F1macro": 0.8704011442091256
+  },
+  "t_pred_ms_test": 0.07340664614147786,
+  "test": {
+    "FDR": 0.9695817490494296,
+    "BalAcc": 0.9696041894236329,
+    "F1_macro": 0.9695734889580173,
+    "F1_weighted": 0.9695728535663701,
+    "MAE_planta": 0.030418250950570342,
+    "Acc_pm1_planta": 1.0,
+    "Recall_P0": 0.9873096446700508,
+    "Recall_P1": 0.9518987341772152,
+    "N": 789,
+    "_confusion": [
+      [
+        389,
+        5
+      ],
+      [
+        19,
+        376
+      ]
+    ],
+    "FDR_ruteo_oraculo": 0.9695817490494296,
+    "Cobertura": 1.0,
+    "Router_acc": 0.9518377693282636,
+    "Router_F1macro": 0.9522471405141805
+  }
+}

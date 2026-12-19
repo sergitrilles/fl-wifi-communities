@@ -1,0 +1,18 @@
+{
+  "modelo": "xgboost",
+  "tarea": "planta",
+  "metrica": "FDR",
+  "sentido": "maximize",
+  "score_val": 0.9458955223880597,
+  "n_pruebas": 15,
+  "segundos": 13.402128394925967,
+  "params": {
+    "max_depth": 6,
+    "learning_rate": 0.2678154091306088,
+    "colsample_bytree": 0.3704621124873813,
+    "subsample": 0.9208787923016158,
+    "min_child_weight": 1,
+    "reg_lambda": 9.614783537271693,
+    "local_rounds": 1
+  }
+}

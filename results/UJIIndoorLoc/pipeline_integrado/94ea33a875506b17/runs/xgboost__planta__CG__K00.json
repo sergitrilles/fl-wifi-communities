@@ -1,0 +1,64 @@
+{
+  "modelo": "xgboost",
+  "tarea": "planta",
+  "estrategia": "CG",
+  "K": null,
+  "params": {
+    "n_estimators": 600,
+    "max_depth": 4,
+    "learning_rate": 0.09499106760020673,
+    "colsample_bytree": 0.38526206184364575,
+    "subsample": 0.6260206371941118,
+    "min_child_weight": 10,
+    "reg_lambda": 9.021655603568131
+  },
+  "t_fit_s": 0.6904444419778883,
+  "n_modelos": 1,
+  "n_train_min": 1313,
+  "n_train_max": 1313,
+  "t_pred_ms_val": 0.005034716559057,
+  "t_pred_ms": 0.0037545490542518776,
+  "val": {
+    "FDR": 0.9524714828897338,
+    "BalAcc": 0.9472573839662447,
+    "F1_macro": 0.9514306714386493,
+    "F1_weighted": 0.9521335570939272,
+    "MAE_planta": 0.04752851711026616,
+    "Acc_pm1_planta": 1.0,
+    "Recall_P0": 1.0,
+    "Recall_P1": 0.8945147679324894,
+    "N": 526,
+    "_confusion": [
+      [
+        289,
+        0
+      ],
+      [
+        25,
+        212
+      ]
+    ]
+  },
+  "t_pred_ms_test": 0.0037545490542518776,
+  "test": {
+    "FDR": 0.926489226869455,
+    "BalAcc": 0.9264537685536207,
+    "F1_macro": 0.9264267064528161,
+    "F1_weighted": 0.9264294247318005,
+    "MAE_planta": 0.07351077313054499,
+    "Acc_pm1_planta": 1.0,
+    "Recall_P0": 0.8984771573604061,
+    "Recall_P1": 0.9544303797468354,
+    "N": 789,
+    "_confusion": [
+      [
+        354,
+        40
+      ],
+      [
+        18,
+        377
+      ]
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+modelo,tarea,estrategia,origen,config,rondas_config,epocas_locales,mejor_ronda_FG,n_modelos_zona,comm_entrenamiento_MB,kb_por_consulta,datos_crudos_centralizados_MB
+knn,coordenadas,FG,referencia,fusion | global,0,,,,0.0,7.04,0.0
+knn,coordenadas,FG,elegida,embedding | global,0,,,,0.0,7.04,0.0
+knn,coordenadas,CC,referencia,central | base,0,,,7.0,0.0,0.0,5.52296
+knn,coordenadas,CC,elegida,central | solape0.5,0,,,7.0,0.0,0.0,5.52296
+knn,coordenadas,FC,referencia,fusion | base,0,,,7.0,0.0,7.04,0.0
+knn,coordenadas,FC,elegida,embedding | solape0.5,0,,,9.0,0.0,7.04,0.0
+xgboost,coordenadas,FG,referencia,ciclico|ciclos=12|lr=2|aleatorio | global,12,,12.0,,54.9927,0.0,0.0
+xgboost,coordenadas,FG,elegida,ciclico|ciclos=24|lr=4|fijo | global,24,,20.0,,396.30252,0.0,0.0
+xgboost,coordenadas,CC,referencia,central | base,0,,,2.0,0.0,0.0,5.52296
+xgboost,coordenadas,CC,elegida,central | solape0.25,0,,,4.0,0.0,0.0,5.52296
+xgboost,coordenadas,FC,referencia,ciclico|ciclos=12|lr=2|aleatorio | base,12,,,4.0,81.11736,0.0,0.0
+xgboost,coordenadas,FC,elegida,ciclico|ciclos=24|lr=4|fijo | solape0.25,24,,,4.0,330.40139999999997,0.0,0.0
+mlp,coordenadas,FG,referencia,FedAvg()|E=2|frac=1.0 | global,40,2.0,40.0,,320.4128,0.0,0.0
+mlp,coordenadas,FG,elegida,FedAvgM(beta=0.5)|E=5|frac=1.0 | global,40,5.0,40.0,,320.4128,0.0,0.0
+mlp,coordenadas,CC,referencia,central | base,0,,,2.0,0.0,0.0,5.52296
+mlp,coordenadas,CC,elegida,central | base,0,,,5.0,0.0,0.0,5.52296
+mlp,coordenadas,FC,referencia,FedAvg()|E=2|frac=1.0 | base,40,2.0,,2.0,640.8256,0.0,0.0
+mlp,coordenadas,FC,elegida,FedAvgM(beta=0.5)|E=5|frac=1.0 | solape0.25,40,5.0,,2.0,640.8256,7.08,0.0
+knn,coordenadas,CG,referencia,centralizado,0,,,,0.0,0.0,5.52296
+xgboost,coordenadas,CG,referencia,centralizado,0,,,,0.0,0.0,5.52296
+mlp,coordenadas,CG,referencia,centralizado,0,,,,0.0,0.0,5.52296

@@ -1,0 +1,5 @@
+fichero,bytes,sha256,coincide
+RSS_training.csv,8372481,3697be67233501a9…,True
+Coordinates_training.csv,140904,c85a583c52923a26…,True
+RSS_testing.csv,2662280,f52b4d70bb776d49…,True
+Coordinates_testing.csv,46174,7a010804f93329d7…,True

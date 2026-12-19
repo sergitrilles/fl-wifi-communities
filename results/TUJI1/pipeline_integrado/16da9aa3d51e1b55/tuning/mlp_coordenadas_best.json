@@ -1,0 +1,15 @@
+{
+  "modelo": "mlp",
+  "tarea": "coordenadas",
+  "metrica": "RMSE",
+  "sentido": "minimize",
+  "score_val": 2.876896003057134,
+  "n_pruebas": 20,
+  "segundos": 118.28774911700748,
+  "params": {
+    "hidden": "256-128-64",
+    "dropout": 0.2,
+    "lr": 0.0011919803421394696,
+    "epochs": 300
+  }
+}

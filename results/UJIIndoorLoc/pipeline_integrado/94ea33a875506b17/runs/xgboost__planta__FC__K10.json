@@ -1,0 +1,97 @@
+{
+  "modelo": "xgboost",
+  "tarea": "planta",
+  "estrategia": "FC",
+  "K": 10,
+  "params": {
+    "max_depth": 6,
+    "learning_rate": 0.10043328925547797,
+    "colsample_bytree": 0.38526206184364575,
+    "subsample": 0.6260206371941118,
+    "min_child_weight": 10,
+    "reg_lambda": 9.021655603568131,
+    "local_rounds": 1
+  },
+  "t_fit_s": 1.131538778077811,
+  "n_modelos": 9,
+  "n_train_min": 5,
+  "n_train_max": 263,
+  "tam_comunidades_train": [
+    72,
+    131,
+    5,
+    205,
+    242,
+    263,
+    73,
+    189,
+    112,
+    21
+  ],
+  "n_clientes": 3.111111111111111,
+  "mejor_ronda": 1.5555555555555556,
+  "mejor_ronda_por_comunidad": [
+    1,
+    1,
+    2,
+    1,
+    5,
+    1,
+    1,
+    1,
+    1
+  ],
+  "t_pred_ms_val": 0.04986448509144126,
+  "t_pred_ms": 0.0349394499037429,
+  "val": {
+    "FDR": 0.9163498098859315,
+    "BalAcc": 0.9094506007913217,
+    "F1_macro": 0.9141606705733996,
+    "F1_weighted": 0.915515852052586,
+    "MAE_planta": 0.08365019011406843,
+    "Acc_pm1_planta": 1.0,
+    "Recall_P0": 0.9792387543252595,
+    "Recall_P1": 0.8396624472573839,
+    "N": 526,
+    "_confusion": [
+      [
+        283,
+        6
+      ],
+      [
+        38,
+        199
+      ]
+    ],
+    "FDR_ruteo_oraculo": 0.844106463878327,
+    "Cobertura": 0.9942965779467681,
+    "Router_acc": 0.8136882129277566,
+    "Router_F1macro": 0.7813593313330977
+  },
+  "t_pred_ms_test": 0.0349394499037429,
+  "test": {
+    "FDR": 0.8098859315589354,
+    "BalAcc": 0.8099852213583499,
+    "F1_macro": 0.8087427278603749,
+    "F1_weighted": 0.8087239868161362,
+    "MAE_planta": 0.19011406844106463,
+    "Acc_pm1_planta": 1.0,
+    "Recall_P0": 0.8883248730964467,
+    "Recall_P1": 0.7316455696202532,
+    "N": 789,
+    "_confusion": [
+      [
+        350,
+        44
+      ],
+      [
+        106,
+        289
+      ]
+    ],
+    "FDR_ruteo_oraculo": 0.7325728770595691,
+    "Cobertura": 0.9683143219264893,
+    "Router_acc": 0.779467680608365,
+    "Router_F1macro": 0.787019881812202
+  }
+}
