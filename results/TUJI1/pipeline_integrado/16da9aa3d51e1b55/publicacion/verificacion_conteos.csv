@@ -1,4 +1,4 @@
 concepto,publicado,ficheros usados,fuente
-muestras train / test,6752 / 2147,6752 / 2147,"TUJI1, Data in Brief 2024 (PMC11004521)"
+train / test samples,6752 / 2147,6752 / 2147,"TUJI1, Data in Brief 2024 (PMC11004521)"
 AP,310,310,TUJI1
-"muestras por dispositivo (S20, S7, A12, POCO X3, Tab S7)","1828, 1756, 1733, 1747, 1835","1828, 1756, 1733, 1747, 1835",TUJI1
+"samples per device (S20, S7, A12, POCO X3, Tab S7)","1828, 1756, 1733, 1747, 1835","1828, 1756, 1733, 1747, 1835",TUJI1

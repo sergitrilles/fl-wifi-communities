@@ -16,7 +16,7 @@ xgboost,coordenadas,FG,elegida,ciclico|ciclos=24|lr=4|fijo | global,24,,13.0,,93
 xgboost,coordenadas,CC,referencia,central | base,0,,,3.0,0.0,0.0,2.73104
 xgboost,coordenadas,CC,elegida,central | hp_propio,0,,,3.0,0.0,0.0,2.73104
 xgboost,coordenadas,FC,referencia,ciclico|ciclos=12|lr=2|aleatorio | base,12,,,7.0,17.550204,0.0,0.0
-xgboost,coordenadas,FC,elegida,bagging|rondas=40|lr=2 | base,40,,,7.0,19.655752,0.0,0.0
+xgboost,coordenadas,FC,elegida,ciclico|ciclos=12|lr=2|aleatorio | base,12,,,7.0,17.550204,0.0,0.0
 xgboost,planta,FG,referencia,ciclico|ciclos=12|lr=1|aleatorio | global,12,,3.0,,1.4925,0.0,0.0
 xgboost,planta,FG,elegida,ciclico|ciclos=24|lr=4|aleatorio | global,24,,23.0,,80.24856,0.0,0.0
 xgboost,planta,CC,referencia,central | base,0,,,2.0,0.0,0.0,2.73104

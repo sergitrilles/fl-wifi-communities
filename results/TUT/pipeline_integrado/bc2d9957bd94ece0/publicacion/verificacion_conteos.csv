@@ -1,4 +1,4 @@
 concepto,publicado,ficheros usados,fuente
-muestras train / test,697 / 3951,697 / 3951,"Lohan et al., Data 2(4):32, 2017"
-columnas de MAC en los ficheros RSS,991 AP oídos (texto del artículo),992 columnas,Lohan et al. 2017
-valor de AP no detectado,+100,+100,Lohan et al. 2017
+train / test samples,697 / 3951,697 / 3951,"Lohan et al., Data 2(4):32, 2017"
+MAC columns in the RSS files,991 APs heard (paper text),992 columns,Lohan et al. 2017
+value for an undetected AP,+100,+100,Lohan et al. 2017

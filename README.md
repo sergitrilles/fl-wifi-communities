@@ -88,6 +88,8 @@ The main files in each folder are:
 - `ampliaciones/`: extended search of federated and routing variants.
 - `publicacion/`: bootstrap tests, selection bias, federated router and communication cost.
 
+The configurations equivalent to the original pipeline (the reference federated family at the K chosen on validation, and the CC model at its K) are evaluated at the end of section 20, so they are candidates in the final selection from the first run. In the first release they were only added in section 21, and a second run that reused `resultados.jsonl` selected a different configuration in one case (UJIIndoorLoc, XGBoost FC, coordinates: cyclic XGBoost with 12 cycles, test RMSE 9.27 m, instead of bagging, 9.16 m). The paper, the executed notebooks and the files in `results/` come from the second run. `scripts/regenerate_extended_summaries.py` rebuilds the `ampliaciones/` tables from the complete log with the same rules as the notebooks.
+
 ## Paper tables
 
 ```

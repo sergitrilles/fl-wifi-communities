@@ -97,7 +97,7 @@ xgboost,FC,ajuste_fino / federado / suave,8.838489857170945,9.127746394157603,10
 xgboost,FC,ajuste_fino / federado / umbral,8.921344355385312,9.151336145237206,10.0
 xgboost,FC,base / central / duro,3.1630393485514774,3.688420863814355,8.0
 xgboost,FC,base / central / suave,3.3616514028767135,3.4159791353631324,7.0
-xgboost,FC,base / central / umbral,3.559896801420805,3.882582587095854,8.0
+xgboost,FC,base / central / umbral,3.551867227375881,3.9590750264322954,8.0
 xgboost,FC,base / federado / duro,3.256946001674397,3.2825630707881452,10.0
 xgboost,FC,base / federado / suave,3.107364815590678,3.0604246507355817,10.0
 xgboost,FC,base / federado / umbral,3.256946001674397,3.2825630707881452,10.0
