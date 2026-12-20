@@ -1,0 +1,35 @@
+holm_familia,m,nominal,holm,ic_excluye_cero
+iii_mcw1|referencia|FC-FG+CC-CG+FG-LOCAL-DEV+FC-LOCAL-COM (xgb mcw1)|coord,60,34,23,34
+iii_mcw1|referencia|FC-FG+CC-CG+FG-LOCAL-DEV+FC-LOCAL-COM (xgb mcw1)|planta,36,11,8,11
+iii|referencia|FC-FG+CC-CG+FG-LOCAL-DEV+FC-LOCAL-COM|coord,60,33,22,33
+iii|referencia|FC-FG+CC-CG+FG-LOCAL-DEV+FC-LOCAL-COM|planta,36,12,7,12
+ii|ampliada|CC-CG+FC-FG+FG-CG|coord,45,33,28,33
+ii|ampliada|CC-CG+FC-FG+FG-CG|planta,27,5,3,5
+i|ampliada|CC-CG|coord,15,8,6,8
+i|ampliada|CC-CG|planta,9,0,0,0
+i|ampliada|FC-CC|coord,15,8,8,8
+i|ampliada|FC-CC|planta,9,3,2,3
+i|ampliada|FC-FG|coord,15,12,11,12
+i|ampliada|FC-FG|planta,9,2,1,2
+i|ampliada|FG-CG|coord,15,13,13,13
+i|ampliada|FG-CG|planta,9,3,2,3
+i|ampliada|I=(FC-FG)-(CC-CG)|coord,15,11,8,11
+i|ampliada|I=(FC-FG)-(CC-CG)|planta,9,1,1,1
+i|referencia|CC-CG|coord,15,5,1,5
+i|referencia|CC-CG|planta,9,0,0,0
+i|referencia|FC-CC|coord,15,7,6,7
+i|referencia|FC-CC|planta,9,5,3,5
+i|referencia|FC-FG|coord,15,9,8,9
+i|referencia|FC-FG|planta,9,1,1,1
+i|referencia|FC-LOCAL-COM_mcw1|coord,5,4,4,4
+i|referencia|FC-LOCAL-COM_mcw1|planta,3,1,1,1
+i|referencia|FC-LOCAL-COM|coord,15,9,8,9
+i|referencia|FC-LOCAL-COM|planta,9,6,6,6
+i|referencia|FG-CG|coord,15,10,10,10
+i|referencia|FG-CG|planta,9,3,1,3
+i|referencia|FG-LOCAL-DEV_mcw1|coord,5,5,5,5
+i|referencia|FG-LOCAL-DEV_mcw1|planta,3,2,1,2
+i|referencia|FG-LOCAL-DEV|coord,15,10,9,10
+i|referencia|FG-LOCAL-DEV|planta,9,5,2,5
+i|referencia|I=(FC-FG)-(CC-CG)|coord,15,8,7,8
+i|referencia|I=(FC-FG)-(CC-CG)|planta,9,2,1,2

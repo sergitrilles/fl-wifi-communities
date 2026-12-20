@@ -1,0 +1,9 @@
+dataset,linea_base,modelo,tarea,K,split,RMSE,ME,P90,FDR
+UJIIndoorLoc,B1_LOCAL_DEV_mcw1,xgboost,coordenadas,,val,13.16639276883861,10.210001955519834,23.848821491646063,
+UJIIndoorLoc,B2_LOCAL_COM_mcw1,xgboost,coordenadas,7.0,val,11.108454569988524,9.304224792698266,19.61218306052161,
+UJIIndoorLoc,B1_LOCAL_DEV_mcw1,xgboost,coordenadas,,test,9.794986982525188,8.336341151704202,14.125126746820762,
+UJIIndoorLoc,B2_LOCAL_COM_mcw1,xgboost,coordenadas,7.0,test,10.141417441519854,8.561336873711033,15.645372286774231,
+UJIIndoorLoc,B1_LOCAL_DEV_mcw1,xgboost,planta,,val,,,,0.9182509505703422
+UJIIndoorLoc,B2_LOCAL_COM_mcw1,xgboost,planta,9.0,val,,,,0.9049429657794676
+UJIIndoorLoc,B1_LOCAL_DEV_mcw1,xgboost,planta,,test,,,,0.9290240811153359
+UJIIndoorLoc,B2_LOCAL_COM_mcw1,xgboost,planta,9.0,test,,,,0.8732572877059569

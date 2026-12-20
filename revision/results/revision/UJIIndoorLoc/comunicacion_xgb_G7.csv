@@ -1,0 +1,5 @@
+dataset,tarea,estrategia,K,comm_MB,mejor_ronda,n_modelos
+UJIIndoorLoc,coordenadas,FG,,18.77028,11.0,
+UJIIndoorLoc,coordenadas,FC,7.0,17.550204,,7.0
+UJIIndoorLoc,planta,FG,,1.4925,3.0,
+UJIIndoorLoc,planta,FC,9.0,2.7152039999999995,,8.0

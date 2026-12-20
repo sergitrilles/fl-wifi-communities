@@ -1,0 +1,9 @@
+dataset,bloque,tarea,conjunto,estrategia,familia,entrenamiento,K,router,inferencia,tau,k_vecinos,bytes_consulta_enviada,n_clientes_total,clientes_participantes_media,clientes_participantes_min,zonas_consultadas_media,KB_consulta_real_media,KB_consulta_real_P95,MB_test_real_total,KB_consulta_actual,MB_test_actual_total,KB_router_federado_actual,KB_router_federado_real,n_test
+UJIIndoorLoc,knn_consulta,coordenadas,referencia,FG,fusion,base,,,,,15,2080,5,5.0,5.0,0.0,12.2,12.2,9.6258,12.2,9.6258,0.0,0.0,789
+UJIIndoorLoc,knn_consulta,coordenadas,referencia,FC,fusion,base,3.0,central,duro,,15,2080,5,3.5918884664131814,3.0,1.0,8.467386565272497,9.52,6.680768,12.2,9.6258,0.0,0.0,789
+UJIIndoorLoc,knn_consulta,coordenadas,ampliada,FG,embedding,global,,,,,15,512,5,5.0,5.0,0.0,4.36,4.36,3.44004,12.2,9.6258,0.0,0.0,789
+UJIIndoorLoc,knn_consulta,coordenadas,ampliada,FC,fusion,solape0.25,10.0,central,suave,,15,2080,5,4.922686945500634,4.0,9.1191381495564,17.700390367553865,18.752,13.965608,12.2,9.6258,0.0,0.0,789
+UJIIndoorLoc,knn_consulta,planta,referencia,FG,fusion,base,,,,,1,2080,5,5.0,5.0,0.0,10.48,10.48,8.26872,10.48,8.26872,0.0,0.0,789
+UJIIndoorLoc,knn_consulta,planta,referencia,FC,fusion,base,10.0,central,duro,,1,2080,5,3.122940430925222,2.0,1.0,6.545683143219265,8.384,5.164544,10.48,8.26872,0.0,0.0,789
+UJIIndoorLoc,knn_consulta,planta,ampliada,FG,embedding,global,,,,,1,256,5,5.0,5.0,0.0,1.36,1.36,1.07304,10.48,8.26872,0.0,0.0,789
+UJIIndoorLoc,knn_consulta,planta,ampliada,FC,embedding,solape0.5,3.0,central,suave,,1,256,5,5.0,5.0,2.922686945500634,1.4830519645120406,1.488,1.170128,10.48,8.26872,0.0,0.0,789

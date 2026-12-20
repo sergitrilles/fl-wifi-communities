@@ -18,6 +18,7 @@ notebooks/            one notebook per dataset, each self-contained (preparation
 notebooks/executed/   the same notebooks with their outputs
 results/     outputs of the runs reported in the paper
 scripts/     collect the results into the paper tables
+revision/    additional analyses for the revision (see revision/README.md)
 ```
 
 Each notebook does everything for its dataset: it reads the original files, selects the subset, makes the train/validation/test split, fits the communities, tunes and trains the models, and writes the tables and figures. Sections 20 and 21 (extended search of federated variants and the analyses in the discussion) can be switched off with `EJECUTAR_AMPLIACIONES = False` and `EJECUTAR_PUBLICACION = False`.

@@ -1,0 +1,17 @@
+dataset,tarea,estrategia,K,comm_MB,mejor_ronda,n_modelos
+DLULIB,coordenadas,FG,,55.75422,12.0,
+DLULIB,coordenadas,FC,3.0,71.46108,,3.0
+DLULIB,planta,FG,,13.45662,12.0,
+DLULIB,planta,FC,4.0,24.10656,,4.0
+SODIndoorLoc,coordenadas,FG,,31.73832,12.0,
+SODIndoorLoc,coordenadas,FC,8.0,16.40244,,8.0
+TUJI,coordenadas,FG,,54.9927,12.0,
+TUJI,coordenadas,FC,4.0,81.11736,,4.0
+TUT,coordenadas,FG,,29.11752,12.0,
+TUT,coordenadas,FC,8.0,99.30972,,8.0
+TUT,planta,FG,,20.3229,12.0,
+TUT,planta,FC,4.0,45.30396,,4.0
+UJIIndoorLoc,coordenadas,FG,,18.77028,11.0,
+UJIIndoorLoc,coordenadas,FC,7.0,17.550204,,7.0
+UJIIndoorLoc,planta,FG,,1.4925,3.0,
+UJIIndoorLoc,planta,FC,9.0,2.7152039999999995,,8.0
