@@ -1,0 +1,2 @@
+dataset,modelo,tarea,comparacion,conjunto,estimacion,ic_inf,ic_sup,p_bootstrap,m_familia,p_holm,significativo_holm,valor_a,valor_b,contraste
+SODIndoorLoc,knn,coordenadas,FC-FG,ampliada,0.0889786475186964,0.0226545090886676,0.1764108758357611,0.0024,15,0.0119999999999999,True,2.5739535406265186,2.484974893107822,FC_ampl-FG_ampl

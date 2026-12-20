@@ -1,0 +1,37 @@
+dataset,modelo,tarea,estrategia,origen,tipo_referencia,config,semillas,n_semillas,test_media,sd_ddof0,sd_ddof1,metrica
+UJIIndoorLoc,knn,coordenadas,FG,referencia_equivalente,identical,fusion | global,[42],1,10.978572184319074,0.0,,RMSE
+UJIIndoorLoc,knn,coordenadas,FG,elegida,,embedding | global,[42],1,8.900041698693641,0.0,,RMSE
+UJIIndoorLoc,knn,coordenadas,CC,referencia_equivalente,same family,central | base,[42],1,10.100939785206085,0.0,,RMSE
+UJIIndoorLoc,knn,coordenadas,CC,elegida,,central | hp_propio,[42],1,9.445572465267256,0.0,,RMSE
+UJIIndoorLoc,knn,coordenadas,FC,referencia_equivalente,identical,fusion | base,[42],1,10.100939785206112,0.0,,RMSE
+UJIIndoorLoc,knn,coordenadas,FC,elegida,,fusion | solape0.25,[42],1,9.44016442519755,0.0,,RMSE
+UJIIndoorLoc,knn,planta,FG,referencia_equivalente,identical,fusion | global,[42],1,0.9721166032953105,0.0,,FDR
+UJIIndoorLoc,knn,planta,FG,elegida,,embedding | global,[42],1,0.9657794676806084,0.0,,FDR
+UJIIndoorLoc,knn,planta,CC,referencia_equivalente,identical,central | base,[42],1,0.9607097591888466,0.0,,FDR
+UJIIndoorLoc,knn,planta,CC,elegida,,central | hp_propio,[42],1,0.9683143219264893,0.0,,FDR
+UJIIndoorLoc,knn,planta,FC,referencia_equivalente,identical,fusion | base,[42],1,0.9607097591888466,0.0,,FDR
+UJIIndoorLoc,knn,planta,FC,elegida,,embedding | solape0.5,[42],1,0.9657794676806084,0.0,,FDR
+UJIIndoorLoc,xgboost,coordenadas,FG,referencia_equivalente,identical,ciclico|ciclos=12|lr=2|aleatorio | global,"[7, 42, 2024]",3,14.660562725010001,0.4007180439668034,0.4907773692224117,RMSE
+UJIIndoorLoc,xgboost,coordenadas,FG,elegida,,ciclico|ciclos=24|lr=4|fijo | global,"[7, 42, 2024]",3,14.681399900024752,1.053720115979831,1.2905383079284485,RMSE
+UJIIndoorLoc,xgboost,coordenadas,CC,referencia_equivalente,identical,central | base,"[7, 42, 2024]",3,9.064987870662174,0.06695347356962414,0.08200092337624948,RMSE
+UJIIndoorLoc,xgboost,coordenadas,CC,elegida,,central | hp_propio,"[7, 42, 2024]",3,8.703885119890504,0.11520866887506105,0.1411012263445828,RMSE
+UJIIndoorLoc,xgboost,coordenadas,FC,referencia_equivalente,identical,ciclico|ciclos=12|lr=2|aleatorio | base,"[7, 42, 2024]",3,10.034566578828509,0.11402146815410939,0.13964720835028488,RMSE
+UJIIndoorLoc,xgboost,coordenadas,FC,elegida,,ciclico|ciclos=12|lr=2|aleatorio | base,"[7, 42, 2024]",3,9.163614026823923,0.0846490725674168,0.10367351749499819,RMSE
+UJIIndoorLoc,xgboost,planta,FG,referencia_equivalente,identical,ciclico|ciclos=12|lr=1|aleatorio | global,"[7, 42, 2024]",3,0.6510350654837347,0.0508798283644262,0.06231480884661529,FDR
+UJIIndoorLoc,xgboost,planta,FG,elegida,,ciclico|ciclos=24|lr=4|aleatorio | global,"[7, 42, 2024]",3,0.8436839881706802,0.01610956989010362,0.019730113103228773,FDR
+UJIIndoorLoc,xgboost,planta,CC,referencia_equivalente,identical,central | base,"[7, 42, 2024]",3,0.9433882551753275,0.0011949417510545726,0.0014634987812157726,FDR
+UJIIndoorLoc,xgboost,planta,CC,elegida,,central | base,"[7, 42, 2024]",3,0.9374735952682721,0.0033265770485896855,0.0040742081795491865,FDR
+UJIIndoorLoc,xgboost,planta,FC,referencia_equivalente,identical,ciclico|ciclos=12|lr=1|aleatorio | base,"[7, 42, 2024]",3,0.8381918039712718,0.014936771888182234,0.018293734765197255,FDR
+UJIIndoorLoc,xgboost,planta,FC,elegida,,ciclico|ciclos=24|lr=4|aleatorio | solape0.5,"[7, 42, 2024]",3,0.9142374313476975,0.00892214283140807,0.010927348674590266,FDR
+UJIIndoorLoc,mlp,coordenadas,FG,referencia_equivalente,same family,FedAvg()|E=2|frac=1.0 | global,"[7, 42, 2024]",3,11.420022849594305,0.21108662649958979,0.25852726322472447,RMSE
+UJIIndoorLoc,mlp,coordenadas,FG,elegida,,FedProx(mu=0.01)|E=5|frac=1.0 | global,"[7, 42, 2024]",3,9.975982305863917,0.1770166153924513,0.21680019185300214,RMSE
+UJIIndoorLoc,mlp,coordenadas,CC,referencia_equivalente,identical,central | base,"[7, 42, 2024]",3,9.247820087894173,0.12235933457531113,0.14985896748799984,RMSE
+UJIIndoorLoc,mlp,coordenadas,CC,elegida,,central | base,"[7, 42, 2024]",3,8.943104630073742,0.050515108022943865,0.06186811947889262,RMSE
+UJIIndoorLoc,mlp,coordenadas,FC,referencia_equivalente,same family,FedAvg()|E=2|frac=1.0 | base,"[7, 42, 2024]",3,9.418889187700195,0.3084585657965428,0.37778304649612077,RMSE
+UJIIndoorLoc,mlp,coordenadas,FC,elegida,,FedAvg()|E=2|frac=0.6 | solape0.5,"[7, 42, 2024]",3,8.112155511057447,0.035892265056564766,0.04395886755065524,RMSE
+UJIIndoorLoc,mlp,planta,FG,referencia_equivalente,same family,FedAvg()|E=2|frac=1.0 | global,"[7, 42, 2024]",3,0.946345585128855,0.008801295587663606,0.010779341632592422,FDR
+UJIIndoorLoc,mlp,planta,FG,elegida,,FedAvgM(beta=0.5)|E=5|frac=1.0 | global,"[7, 42, 2024]",3,0.9640895648500211,0.0005974708755273123,0.0007317493906079183,FDR
+UJIIndoorLoc,mlp,planta,CC,referencia_equivalente,identical,central | base,"[7, 42, 2024]",3,0.9721166032953105,0.0,0.0,FDR
+UJIIndoorLoc,mlp,planta,CC,elegida,,central | hp_propio,"[7, 42, 2024]",3,0.9674693705111957,0.0011949417510545726,0.0014634987812157726,FDR
+UJIIndoorLoc,mlp,planta,FC,referencia_equivalente,same family,FedAvg()|E=2|frac=1.0 | base,"[7, 42, 2024]",3,0.8487536966624419,0.013780740541022489,0.016877891301595446,FDR
+UJIIndoorLoc,mlp,planta,FC,elegida,,FedAdam(eta_s=0.01)|E=1|frac=1.0 | solape0.25,"[7, 42, 2024]",3,0.7874947190536544,0.020340351697863447,0.02491174142425946,FDR

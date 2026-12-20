@@ -7,7 +7,8 @@ This folder has the code and results of the analyses run after the first submiss
 - extra model seeds and partitions;
 - leave one device out;
 - multiple-comparison correction;
-- measured communication.
+- measured communication;
+- local baselines with the same community overlap, leave one device out with refitted preprocessing, and the stability of the gains over the local baselines on other partitions (section 24).
 
 Only the extra partitions rerun the reference pipeline. Every other analysis adds cells at the end of the dataset notebooks and reuses the cached results of the final run.
 
@@ -33,10 +34,22 @@ Extra cells are then appended:
 5. **Combination**, on a local machine.
    - `combinar_holm.py` joins the per-dataset files of section 23 and adds the Holm corrections.
    - `recuentos_frases.py` does the same for section 23b and computes the counts quoted in the text.
+6. **Section 24** (`rev3_cell.py`, run by `rev3_all.sh` on a copy of the section 23 folders, with `REV_PARTES=none`).
+   - E1: LOCAL-COM variants (d) and (e) against the extended FC (see below).
+   - E3: leave one device out, refitting the RSSI standardisation and the K-means communities without the excluded device.
+   - X: standard deviation across seeds with `ddof = 1`, and the families chosen with seed 42 (`familias_elegidas.json`, used by E4).
+   - `REV3_PARTES` sets which parts run (default `E1,E3,X`).
+7. **Stability on the other partitions** (E4: `build_e4.py`, `e4_cell.py`, `e4_all.sh`).
+   - Each D2 partition notebook of TUJI1 and UJIIndoorLoc gets the definitions of sections 20 and 21 (with `EJECUTAR_AMPLIACIONES` and `EJECUTAR_PUBLICACION` set to `False`) and the E4 cell.
+   - The cell trains the extended configuration chosen with seed 42 and its local baselines in that partition, and bootstraps them.
+8. **Section 24 combination**, on a local machine.
+   - `e2_tablas_10000.py` puts the 10000-resample version of every contrast marked or counted in the paper next to its 2000-resample version (E2). It only reads existing CSV files.
+   - `combinar_rev3.py` joins the per-dataset files.
+   - `extras_rev3.py` computes the small extra tables.
 
 The shell scripts expect the layout we had on our server. Change the paths to match yours:
 - `~/IndoorFL/run3/<dataset>`, with the final run;
-- `~/IndoorFL/rev` and `~/IndoorFL/rev2`;
+- `~/IndoorFL/rev`, `~/IndoorFL/rev2`, `~/IndoorFL/rev3` and `~/IndoorFL/rev_d2` (the D2 partitions);
 - a virtual environment in `~/IndoorFL/venv_skl`;
 - a Jupyter kernel called `skl110`.
 
@@ -58,15 +71,24 @@ CELL=rev2b_cell.py SUF=rev2b bash code/rev2_all.sh
 # copy each <results folder>/revision2/*.csv into results/revision2/por_dataset/<dataset>/, then
 python code/combinar_holm.py results/revision2/por_dataset results/revision2
 python code/recuentos_frases.py results/revision2
+
+# section 24 (results/revision3)
+bash code/rev3_all.sh
+# merge rev3/<dataset>/.../revision3/familias_elegidas.json into ~/IndoorFL/rev3/familias_elegidas.json ({dataset: {...}}), then
+bash code/e4_all.sh
+# with the per-dataset files in <resumen>/por_dataset/<dataset>/, the joined E4 file and solape_e4.csv in <resumen>:
+python code/e2_tablas_10000.py results results/revision3
+python code/combinar_rev3.py <resumen> results results/revision3
+python code/extras_rev3.py results
 ```
 
-Section 22 writes to `<results folder>/revision/`. Sections 23 and 23b write to `<results folder>/revision2/`. The results folder is the one named in the main README, for example `results/TUT/pipeline_integrado/bc2d9957bd94ece0`.
+Section 22 writes to `<results folder>/revision/`. Sections 23 and 23b write to `<results folder>/revision2/`. Section 24 writes to `<results folder>/revision3/`, and E4 to `revision3_e4/` in the results folder of each partition. The results folder is the one named in the main README, for example `results/TUT/pipeline_integrado/bc2d9957bd94ece0`.
 
 ## Statistical procedure
 
 All comparisons are paired and use the test set. Test fingerprints are grouped by reference position, and the positions are resampled with replacement (multinomial weights, seed 42). RMSE is recomputed from the weighted squared errors, and FDR from the weighted hits.
 
-- Section 22 used 2000 resamples; sections 23 and 23b use 10000.
+- Section 22 used 2000 resamples; sections 23, 23b and 24 use 10000.
 - Intervals are 95% percentile intervals.
 - The two-sided p-value is `2 min(P(d <= 0), P(d >= 0))`, with a lower bound of one over the number of resamples.
 - Differences are the first term minus the second term:
@@ -125,6 +147,28 @@ The three Holm families:
 
 The point estimates in `bootstrap_ampliada_vs_referencia.csv` match `dif_test` in `publicacion/estadistica_por_combinacion.csv`. The columns `*_pub2000` hold the values from that file, which used 2000 resamples.
 
+### `results/revision3` (section 24, 10000 resamples)
+
+`por_dataset/<dataset>/` keeps the files written by each notebook. The top-level files join them.
+
+| File | Content |
+|---|---|
+| `bootstrap_locales_d_e.csv`, `rejilla_locales_e.csv` | E1. Extended FC against LOCAL-COM, variants (b), (d) and (e), with variants (a) and (c) of section 23 for reference. `pct_respaldo_test` is the share of test queries answered by the LOCAL-DEV fallback. The grid of (e) is in the second file. |
+| `tablas_10000.csv` | E2. Every cell of Tables II, III and VI and supplement tables S1–S4 that carries or can carry an asterisk: estimate, interval and p with 10000 resamples, the interval with 2000, and the asterisk with both. |
+| `cambios_2000_a_10000.csv` | E2. Every contrast whose classification (interval excludes zero) changes between 2000 and 10000 resamples, and where it appears in the paper. |
+| `lodo_reajustado.csv`, `lodo_router_K.csv` | E3. Leave one device out with the standardisation and the K-means refitted without the device, next to the section 22 values. Router accuracy on the excluded device, and for TUJI1 device 5 at K = 2, 4 and 7, before and after refitting, with the adjusted Rand index between the two partitions. |
+| `estabilidad_locales.csv`, `solape_e4.csv`, `familias_elegidas.json` | E4. The three favourable comparisons with the local baselines on the partitions with split seeds 7, 2024, 123 and 999. The reference FG and FC are included too. The seed-42 row repeats the procedure on the original partition as a check. `solape_e4.csv` gives the fingerprints that the overlap adds in each partition. |
+| `extra_i_sod_knn_fc_fg_ampliada.csv` | SODIndoorLoc KNN coordinates, extended FC − extended FG, with its Holm p-value in its family of 15. |
+| `extra_ii_fg_capacidad_arboles.csv` | Matched-capacity XGBoost FG: trees per output at the chosen cycle against the maximum. |
+| `extra_iii_semillas_ddof1.csv`, `semillas_ddof1.csv`, `extra_iii_umbral_por_semilla.txt` | Standard deviation across seeds with `ddof = 0` and `ddof = 1`: CG, the reference-equivalent configurations and the chosen extended configurations. The text file gives the eight chosen threshold configurations with their τ chosen again in each seed. |
+| `tiempos.json` | Run time per block. |
+
+The two new LOCAL-COM variants:
+- **(d)** as (b), but each (community, device) model is trained on the overlapped zone of the extended FC (same δ). If the extended FC uses no overlap, or uses fine-tuning, (d) equals (b).
+- **(e)** as (d), with one local configuration chosen on validation. The candidates are the grid of (c) plus a configuration that mirrors the extended FC: the layers and learning rate of the federated MLP, the k/p/weights of the federated KNN, or CG with `min_child_weight = 1` for XGBoost.
+
+Note on the seed repetitions: when the chosen configuration uses threshold inference, each repeated seed chooses τ again on validation. The repetition only keeps the rows with exactly the same `umbral@τ` label, so seeds where τ changed are dropped. Eight chosen extended configurations therefore have fewer than three seeds. No reference configuration is affected.
+
 ## Code
 
 | File | Use |
@@ -139,6 +183,10 @@ The point estimates in `bootstrap_ampliada_vs_referencia.csv` match `dif_test` i
 | `rev2_all.sh` | Run a section 23 cell on the five datasets. |
 | `combinar_holm.py` | Join the section 23 files and add the Holm corrections. |
 | `recuentos_frases.py` | Join the section 23b files, add the Holm corrections and compute the counts. |
+| `rev3_cell.py`, `rev3_all.sh` | Section 24: LOCAL-COM variants (d) and (e) (E1), leave one device out with refitted preprocessing (E3), and seeds and chosen families (X). |
+| `build_e4.py`, `e4_cell.py`, `e4_all.sh` | E4: the extended configuration and its local baselines on the other partitions. |
+| `e2_tablas_10000.py` | E2: Tables II, III, VI and S1–S4 with 10000 resamples, and the classification changes. |
+| `combinar_rev3.py`, `extras_rev3.py` | Join the section 24 files and compute the extra tables. |
 
 Variable, column and file names are in Spanish, as in the main notebooks:
 - `coordenadas` = coordinates, `planta` = floor;

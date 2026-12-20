@@ -1,0 +1,308 @@
+{
+ "UJIIndoorLoc": {
+  "knn|coordenadas|FG": {
+   "fam": {
+    "tipo": "embedding"
+   },
+   "entrenamiento": "global",
+   "K": null,
+   "router": null,
+   "inferencia": null,
+   "tau": null,
+   "familia": "embedding",
+   "val": 10.502787175755309,
+   "test": 8.900041698693641
+  },
+  "knn|coordenadas|CC": {
+   "fam": null,
+   "entrenamiento": "hp_propio",
+   "K": 10,
+   "router": "central",
+   "inferencia": "suave",
+   "tau": null,
+   "familia": "central",
+   "val": 9.940894277214912,
+   "test": 9.445572465267256
+  },
+  "knn|coordenadas|FC": {
+   "fam": {
+    "tipo": "fusion"
+   },
+   "entrenamiento": "solape0.25",
+   "K": 10,
+   "router": "central",
+   "inferencia": "suave",
+   "tau": null,
+   "familia": "fusion",
+   "val": 9.939570484703612,
+   "test": 9.44016442519755
+  },
+  "knn|planta|FG": {
+   "fam": {
+    "tipo": "embedding"
+   },
+   "entrenamiento": "global",
+   "K": null,
+   "router": null,
+   "inferencia": null,
+   "tau": null,
+   "familia": "embedding",
+   "val": 0.9581749049429658,
+   "test": 0.9657794676806084
+  },
+  "knn|planta|CC": {
+   "fam": null,
+   "entrenamiento": "hp_propio",
+   "K": 5,
+   "router": "central",
+   "inferencia": "umbral@0.7",
+   "tau": 0.7,
+   "familia": "central",
+   "val": 0.9315589353612167,
+   "test": 0.9683143219264893
+  },
+  "knn|planta|FC": {
+   "fam": {
+    "tipo": "embedding"
+   },
+   "entrenamiento": "solape0.5",
+   "K": 3,
+   "router": "central",
+   "inferencia": "suave",
+   "tau": null,
+   "familia": "embedding",
+   "val": 0.9600760456273765,
+   "test": 0.9657794676806084
+  },
+  "xgboost|coordenadas|FG": {
+   "fam": {
+    "tipo": "ciclico",
+    "ciclos": 24,
+    "orden": "fijo",
+    "params": {
+     "local_rounds": 4
+    }
+   },
+   "entrenamiento": "global",
+   "K": null,
+   "router": null,
+   "inferencia": null,
+   "tau": null,
+   "familia": "ciclico|ciclos=24|lr=4|fijo",
+   "val": 13.4906943274989,
+   "test": 13.237664264402095
+  },
+  "xgboost|coordenadas|CC": {
+   "fam": null,
+   "entrenamiento": "hp_propio",
+   "K": 3,
+   "router": "central",
+   "inferencia": "umbral@0.7",
+   "tau": 0.7,
+   "familia": "central",
+   "val": 9.036675749027063,
+   "test": 8.686375476599055
+  },
+  "xgboost|coordenadas|FC": {
+   "fam": {
+    "tipo": "ciclico",
+    "ciclos": 12,
+    "orden": "aleatorio",
+    "params": {
+     "local_rounds": 2
+    }
+   },
+   "entrenamiento": "base",
+   "K": 7,
+   "router": "central",
+   "inferencia": "suave",
+   "tau": null,
+   "familia": "ciclico|ciclos=12|lr=2|aleatorio",
+   "val": 9.762423572056397,
+   "test": 9.269620322560954
+  },
+  "xgboost|planta|FG": {
+   "fam": {
+    "tipo": "ciclico",
+    "ciclos": 24,
+    "orden": "aleatorio",
+    "params": {
+     "local_rounds": 4
+    }
+   },
+   "entrenamiento": "global",
+   "K": null,
+   "router": null,
+   "inferencia": null,
+   "tau": null,
+   "familia": "ciclico|ciclos=24|lr=4|aleatorio",
+   "val": 0.8650190114068441,
+   "test": 0.8643852978453739
+  },
+  "xgboost|planta|CC": {
+   "fam": null,
+   "entrenamiento": "base",
+   "K": 3,
+   "router": "central",
+   "inferencia": "umbral@0.8",
+   "tau": 0.8,
+   "familia": "central",
+   "val": 0.9657794676806084,
+   "test": 0.9404309252217997
+  },
+  "xgboost|planta|FC": {
+   "fam": {
+    "tipo": "ciclico",
+    "ciclos": 24,
+    "orden": "aleatorio",
+    "params": {
+     "local_rounds": 4
+    }
+   },
+   "entrenamiento": "solape0.5",
+   "K": 3,
+   "router": "central",
+   "inferencia": "umbral@0.7",
+   "tau": 0.7,
+   "familia": "ciclico|ciclos=24|lr=4|aleatorio",
+   "val": 0.9448669201520913,
+   "test": 0.9024081115335868
+  },
+  "mlp|coordenadas|FG": {
+   "fam": {
+    "tipo": "fedopt",
+    "algoritmo": "FedProx",
+    "opciones": {
+     "mu": 0.01
+    },
+    "E": 5,
+    "fraccion": 1.0
+   },
+   "entrenamiento": "global",
+   "K": null,
+   "router": null,
+   "inferencia": null,
+   "tau": null,
+   "familia": "FedProx(mu=0.01)|E=5|frac=1.0",
+   "val": 8.890863562468839,
+   "test": 9.786510174844185
+  },
+  "mlp|coordenadas|CC": {
+   "fam": null,
+   "entrenamiento": "base",
+   "K": 6,
+   "router": "central",
+   "inferencia": "umbral@0.8",
+   "tau": 0.8,
+   "familia": "central",
+   "val": 8.288504846342194,
+   "test": 8.932288861047455
+  },
+  "mlp|coordenadas|FC": {
+   "fam": {
+    "tipo": "fedopt",
+    "algoritmo": "FedAvg",
+    "opciones": {},
+    "E": 2,
+    "fraccion": 0.6
+   },
+   "entrenamiento": "solape0.5",
+   "K": 5,
+   "router": "central",
+   "inferencia": "umbral@0.7",
+   "tau": 0.7,
+   "familia": "FedAvg()|E=2|frac=0.6",
+   "val": 7.808477811143123,
+   "test": 8.118884709112868
+  },
+  "mlp|planta|FG": {
+   "fam": {
+    "tipo": "fedopt",
+    "algoritmo": "FedAvgM",
+    "opciones": {
+     "beta": 0.5
+    },
+    "E": 5,
+    "fraccion": 1.0
+   },
+   "entrenamiento": "global",
+   "K": null,
+   "router": null,
+   "inferencia": null,
+   "tau": null,
+   "familia": "FedAvgM(beta=0.5)|E=5|frac=1.0",
+   "val": 0.9600760456273765,
+   "test": 0.9645120405576679
+  },
+  "mlp|planta|CC": {
+   "fam": null,
+   "entrenamiento": "hp_propio",
+   "K": 3,
+   "router": "central",
+   "inferencia": "umbral@0.6",
+   "tau": 0.6,
+   "familia": "central",
+   "val": 0.9600760456273765,
+   "test": 0.9657794676806084
+  },
+  "mlp|planta|FC": {
+   "fam": {
+    "tipo": "fedopt",
+    "algoritmo": "FedAdam",
+    "opciones": {
+     "eta_s": 0.01
+    },
+    "E": 1,
+    "fraccion": 1.0
+   },
+   "entrenamiento": "solape0.25",
+   "K": 10,
+   "router": "central",
+   "inferencia": "suave",
+   "tau": null,
+   "familia": "FedAdam(eta_s=0.01)|E=1|frac=1.0",
+   "val": 0.9866920152091255,
+   "test": 0.7718631178707225
+  }
+ },
+ "TUJI": {
+  "mlp|coordenadas|FG": {
+   "fam": {
+    "tipo": "fedopt",
+    "algoritmo": "FedAvgM",
+    "opciones": {
+     "beta": 0.5
+    },
+    "E": 5,
+    "fraccion": 1.0
+   },
+   "entrenamiento": "global",
+   "K": null,
+   "router": null,
+   "inferencia": null,
+   "tau": null,
+   "familia": "FedAvgM(beta=0.5)|E=5|frac=1.0",
+   "val": 3.0017758427948587,
+   "test": 3.142552720367405
+  },
+  "mlp|coordenadas|FC": {
+   "fam": {
+    "tipo": "fedopt",
+    "algoritmo": "FedAvgM",
+    "opciones": {
+     "beta": 0.5
+    },
+    "E": 5,
+    "fraccion": 1.0
+   },
+   "entrenamiento": "solape0.25",
+   "K": 2,
+   "router": "federado",
+   "inferencia": "umbral@0.7",
+   "tau": 0.7,
+   "familia": "FedAvgM(beta=0.5)|E=5|frac=1.0",
+   "val": 2.8585449831705096,
+   "test": 2.9495732279677105
+  }
+ }
+}
