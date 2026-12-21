@@ -1,4 +1,7 @@
-"""Write the LaTeX rows of the paper tables from the output of collect_results.py.
+"""Write the LaTeX rows of Tables II to VI from the output of collect_results.py.
+
+An asterisk means that the 95% bootstrap interval (10000 resamples) excludes zero: CC against CG and FC against FG in
+Tables II and III, and the extended against the reference configuration of the same strategy in Table VI.
 
 Usage:
     python scripts/latex_tables.py --tables tables --out tables/paper_tables.tex
@@ -12,9 +15,14 @@ DS = ["TUT", "TUJI", "UJIIndoorLoc", "SODIndoorLoc", "DLULIB"]
 NAME = {"TUJI": "TUJI1"}
 MODELS = [("knn", "KNN"), ("xgboost", "XGBoost"), ("mlp", "MLP")]
 STRATS = ["CG", "FG", "CC", "FC"]
+LOCALS = ["LOCAL-DEV", "LOCAL-COM"]
 
 
-def coord_table(m):
+def star(sig, *key):
+    return "*" if key in sig.index and sig.loc[key] else ""
+
+
+def coord_table(m, loc, sig):
     out = []
     for i, ds in enumerate(DS):
         if i:
@@ -27,15 +35,17 @@ def coord_table(m):
                 v = f"{r.RMSE:.2f}"
                 if round(r.RMSE, 2) == best:
                     v = f"\\textbf{{{v}}}"
+                v += star(sig, "II", ds, "coordenadas", mod, s)
                 v += f" / {r.ME:.2f}"
                 if s in ("CC", "FC"):
                     v += f" ({int(r.K)})"
                 cells.append(v)
+            cells += [f"{loc.loc[(ds, 'coordenadas', mod, s)].RMSE:.2f}" for s in LOCALS]
             out.append(f"{NAME.get(ds, ds) if j == 0 else ''} & {lab} & " + " & ".join(cells) + " \\\\")
     return out
 
 
-def floor_table(m):
+def floor_table(m, loc, sig):
     out = []
     for i, ds in enumerate(["TUT", "UJIIndoorLoc", "DLULIB"]):
         if i:
@@ -48,9 +58,11 @@ def floor_table(m):
                 v = f"{r.FDR * 100:.2f}"
                 if round(r.FDR * 100, 2) == best:
                     v = f"\\textbf{{{v}}}"
+                v += star(sig, "III", ds, "planta", mod, s)
                 if s in ("CC", "FC"):
                     v += f" ({int(r.K)})"
                 cells.append(v)
+            cells += [f"{loc.loc[(ds, 'planta', mod, s)].FDR * 100:.2f}" for s in LOCALS]
             out.append(f"{ds if j == 0 else ''} & {lab} & " + " & ".join(cells) + " \\\\")
     return out
 
@@ -74,6 +86,7 @@ def oracle_table(m):
 
 
 def comm_table(c):
+    """XGBoost and KNN: measured. MLP: analytic (number of parameters, rounds and clients)."""
     c = c[(c.tarea == "coordenadas") & (c.origen == "referencia")]
     out = []
     for ds in DS:
@@ -87,11 +100,12 @@ def comm_table(c):
                    f"{g('xgboost', 'FC', 'comm_entrenamiento_MB'):.1f} & "
                    f"{g('mlp', 'FG', 'comm_entrenamiento_MB'):.0f} & "
                    f"{g('mlp', 'FC', 'comm_entrenamiento_MB'):.0f} & "
-                   f"{g('knn', 'FG', 'kb_por_consulta'):.1f} & {raw:.2f} \\\\")
+                   f"{g('knn', 'FG', 'kb_por_consulta'):.1f} & "
+                   f"{g('knn', 'FC', 'kb_por_consulta'):.1f} & {raw:.2f} \\\\")
     return out
 
 
-def extended_table(tables):
+def extended_table(tables, sig):
     out = []
     for i, ds in enumerate(DS):
         if i:
@@ -101,8 +115,7 @@ def extended_table(tables):
             cells = []
             for st in ["FG", "CC", "FC"]:
                 r = s[(s.modelo == mod) & (s.tarea == "coordenadas") & (s.estrategia == st)].iloc[0]
-                sig = "*" if (r.IC95_inf > 0 or r.IC95_sup < 0) else ""
-                cells.append(f"{r.test_ref:.2f} $\\rightarrow$ {r.test_elegida:.2f}{sig}")
+                cells.append(f"{r.test_elegida:.2f}{star(sig, 'VI', ds, 'coordenadas', mod, st)}")
             out.append(f"{NAME.get(ds, ds) if j == 0 else ''} & {lab} & " + " & ".join(cells) + " \\\\")
     return out
 
@@ -115,12 +128,16 @@ def main():
 
     m = pd.read_csv(os.path.join(args.tables, "main.csv")).set_index(["ds", "task", "model", "strat"])
     c = pd.read_csv(os.path.join(args.tables, "comm.csv"))
+    loc = pd.read_csv(os.path.join(args.tables, "local.csv")).set_index(["ds", "task", "model", "strat"])
+    sig = pd.read_csv(os.path.join(args.tables, "significance.csv"))
+    sig = sig.set_index(["table", "ds", "task", "model", "strat"]).asterisco_10000
 
-    parts = [("coordinates (RMSE / ME, K)", coord_table(m)),
-             ("floor detection rate (%)", floor_table(m)),
-             ("routing vs. oracle assignment", oracle_table(m)),
-             ("communication (MB, KB per query)", comm_table(c)),
-             ("reference -> validation-selected configuration", extended_table(args.tables))]
+    parts = [("Table II: coordinates (RMSE / ME, K; RMSE of the local baselines)", coord_table(m, loc, sig)),
+             ("Table III: floor detection rate (%)", floor_table(m, loc, sig)),
+             ("Table IV: routing vs. oracle assignment", oracle_table(m)),
+             ("Table V: communication (XGBoost FG, FC and MLP FG, FC in MB; KNN FG, FC in KB per query; raw data in MB)",
+              comm_table(c)),
+             ("Table VI: validation-selected (extended) configuration, FG, CC and FC", extended_table(args.tables, sig))]
     with open(args.out, "w", encoding="utf-8") as f:
         for title, rows in parts:
             f.write(f"% {title}\n" + "\n".join(rows) + "\n\n")

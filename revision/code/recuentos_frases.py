@@ -1,11 +1,14 @@
 """Revision 2b: Holm for extended-vs-reference (same strategy) and counts behind specific sentences of the paper.
-Usage: python recuentos_frases.py <revision2 folder>   (expects por_dataset/*/bootstrap_ampliada_vs_referencia.csv,
-bootstrap_10000.csv and bootstrap_ampliada_locales.csv already joined by combinar_holm.py)"""
+Usage: python recuentos_frases.py <folder with revision2/ and revision3/>
+Expects in revision2/: por_dataset/*/bootstrap_ampliada_vs_referencia.csv, and bootstrap_10000.csv and
+bootstrap_ampliada_locales.csv already joined by combinar_holm.py. In revision3/: bootstrap_locales_d_e.csv, from
+combinar_rev3.py. LOCAL-COM is variant (d): same K, router, inference, threshold and overlap as the extended FC."""
 import sys, os, glob
 import numpy as np
 import pandas as pd
 
-d = sys.argv[1]
+d = os.path.join(sys.argv[1], "revision2")
+d3 = os.path.join(sys.argv[1], "revision3")
 ALFA = 0.05
 
 
@@ -40,7 +43,11 @@ av["sig_holm_todas"] = av["p_holm_todas"] < ALFA
 av.to_csv(os.path.join(d, "bootstrap_ampliada_vs_referencia.csv"), index=False)
 
 b = pd.read_csv(os.path.join(d, "bootstrap_10000.csv"))
-loc = pd.read_csv(os.path.join(d, "bootstrap_ampliada_locales.csv"))
+ldev = pd.read_csv(os.path.join(d, "bootstrap_ampliada_locales.csv"))
+ldev = ldev[(ldev.comparacion == "FG_ampliada-LOCAL-DEV") & (ldev.variante_local == "a")]
+lcom = pd.read_csv(os.path.join(d3, "bootstrap_locales_d_e.csv"))
+lcom = lcom[(lcom.comparacion == "FC_ampliada-LOCAL-COM") & (lcom.variante_local == "d")]
+loc = pd.concat([ldev, lcom], ignore_index=True).sort_values(["dataset", "modelo", "tarea"], kind="stable")
 filas = []
 
 
@@ -88,10 +95,8 @@ contar("e", "referencia FG-LOCAL-DEV y FC-LOCAL-COM, planta, XGB (mcw1) y MLP", 
 contar("f", "referencia KNN FG-LOCAL-DEV, coordenadas",
        R[(R.comparacion == "FG-LOCAL-DEV") & (R.tarea == "coordenadas") & (R.modelo == "knn")],
        "mejor en 3, peor en DLULIB", "a favor del federado")
-contar("g", "ampliada vs locales variante b: FG_ampl-LDEV y FC_ampl-LCOM, coordenadas, XGB y MLP",
-       loc[(loc.tarea == "coordenadas") & loc.modelo.isin(["xgboost", "mlp"]) &
-           (((loc.comparacion == "FG_ampliada-LOCAL-DEV") & (loc.variante_local == "a")) |
-            ((loc.comparacion == "FC_ampliada-LOCAL-COM") & (loc.variante_local == "b")))],
+contar("g", "ampliada vs locales: FG_ampl-LDEV (variante a) y FC_ampl-LCOM (variante d), coordenadas, XGB y MLP",
+       loc[(loc.tarea == "coordenadas") & loc.modelo.isin(["xgboost", "mlp"])],
        "", "a favor del federado")
 rc = pd.DataFrame(filas)
 rc.to_csv(os.path.join(d, "recuentos_frases.csv"), index=False)

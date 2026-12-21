@@ -33,7 +33,7 @@ Extra cells are then appended:
    - `REV2_PARTES` sets which parts of section 23 run (default `1,2,3,X`).
 5. **Combination**, on a local machine.
    - `combinar_holm.py` joins the per-dataset files of section 23 and adds the Holm corrections.
-   - `recuentos_frases.py` does the same for section 23b and computes the counts quoted in the text.
+   - `recuentos_frases.py` does the same for section 23b and computes the counts quoted in the text. It takes LOCAL-COM variant (d) from section 24, so it runs after `combinar_rev3.py`.
 6. **Section 24** (`rev3_cell.py`, run by `rev3_all.sh` on a copy of the section 23 folders, with `REV_PARTES=none`).
    - E1: LOCAL-COM variants (d) and (e) against the extended FC (see below).
    - E3: leave one device out, refitting the RSSI standardisation and the K-means communities without the excluded device.
@@ -46,6 +46,7 @@ Extra cells are then appended:
    - `e2_tablas_10000.py` puts the 10000-resample version of every contrast marked or counted in the paper next to its 2000-resample version (E2). It only reads existing CSV files.
    - `combinar_rev3.py` joins the per-dataset files.
    - `extras_rev3.py` computes the small extra tables.
+9. **Reference positions** (`contar_posiciones.py`). It runs the preparation cells of a notebook and counts the distinct positions in each partition (Table I). Nothing is trained.
 
 The shell scripts expect the layout we had on our server. Change the paths to match yours:
 - `~/IndoorFL/run3/<dataset>`, with the final run;
@@ -70,16 +71,19 @@ CELL=rev2b_cell.py SUF=rev2b bash code/rev2_all.sh
 
 # copy each <results folder>/revision2/*.csv into results/revision2/por_dataset/<dataset>/, then
 python code/combinar_holm.py results/revision2/por_dataset results/revision2
-python code/recuentos_frases.py results/revision2
 
 # section 24 (results/revision3)
 bash code/rev3_all.sh
 # merge rev3/<dataset>/.../revision3/familias_elegidas.json into ~/IndoorFL/rev3/familias_elegidas.json ({dataset: {...}}), then
 bash code/e4_all.sh
 # with the per-dataset files in <resumen>/por_dataset/<dataset>/, the joined E4 file and solape_e4.csv in <resumen>:
-python code/e2_tablas_10000.py results results/revision3
 python code/combinar_rev3.py <resumen> results results/revision3
+python code/recuentos_frases.py results
+python code/e2_tablas_10000.py results results/revision3
 python code/extras_rev3.py results
+
+# reference positions of Table I, from a folder with dataset/ inside
+python code/contar_posiciones.py <dataset>.ipynb <dataset>.csv
 ```
 
 Section 22 writes to `<results folder>/revision/`. Sections 23 and 23b write to `<results folder>/revision2/`. Section 24 writes to `<results folder>/revision3/`, and E4 to `revision3_e4/` in the results folder of each partition. The results folder is the one named in the main README, for example `results/TUT/pipeline_integrado/bc2d9957bd94ece0`.
@@ -133,7 +137,7 @@ Each dataset folder has the files of that dataset. The files at the top level jo
 | `lodo_por_dispositivo.csv` | TUJI1 leave one device out: error on each excluded device. |
 | `uji_fc_mlp_planta_K3_K4.csv` | UJIIndoorLoc FC MLP floor at K = 3 and K = 4, with routing errors and floor errors. |
 | `bootstrap_ampliada_vs_referencia.csv` | The extended configuration against the reference configuration of the same strategy (FG, CC, FC). Holm is applied per strategy (15 tests in coordinates, 9 in floor) and over the three strategies together (45 and 27). See the note below. |
-| `recuentos_frases.csv` | Nominal and Holm counts, in favour and against, for the groups of tests behind specific statements in the paper. Each row lists its tests and their p-values in `detalle`. |
+| `recuentos_frases.csv` | Nominal and Holm counts, in favour and against, for the groups of tests behind specific statements in the paper. Each row lists its tests and their p-values in `detalle`. The extended FC is compared with LOCAL-COM variant (d) of section 24. |
 
 The three variants of the local baseline:
 - **(a)** the section 22 baseline, at the reference K with the hard central router. XGBoost uses `min_child_weight = 1`.
@@ -161,6 +165,7 @@ The point estimates in `bootstrap_ampliada_vs_referencia.csv` match `dif_test` i
 | `extra_i_sod_knn_fc_fg_ampliada.csv` | SODIndoorLoc KNN coordinates, extended FC − extended FG, with its Holm p-value in its family of 15. |
 | `extra_ii_fg_capacidad_arboles.csv` | Matched-capacity XGBoost FG: trees per output at the chosen cycle against the maximum. |
 | `extra_iii_semillas_ddof1.csv`, `semillas_ddof1.csv`, `extra_iii_umbral_por_semilla.txt` | Standard deviation across seeds with `ddof = 0` and `ddof = 1`: CG, the reference-equivalent configurations and the chosen extended configurations. The text file gives the eight chosen threshold configurations with their τ chosen again in each seed. |
+| `posiciones_tabla1.csv` | Fingerprints, distinct horizontal positions (`posiciones_xy_*`) and distinct positions with floor (`posiciones_planta_xy_*`) in train, validation and test, and horizontal positions shared between partitions on different floors. Coordinates are rounded to 3 decimals. |
 | `tiempos.json` | Run time per block. |
 
 The two new LOCAL-COM variants:
@@ -187,6 +192,7 @@ Note on the seed repetitions: when the chosen configuration uses threshold infer
 | `build_e4.py`, `e4_cell.py`, `e4_all.sh` | E4: the extended configuration and its local baselines on the other partitions. |
 | `e2_tablas_10000.py` | E2: Tables II, III, VI and S1–S4 with 10000 resamples, and the classification changes. |
 | `combinar_rev3.py`, `extras_rev3.py` | Join the section 24 files and compute the extra tables. |
+| `contar_posiciones.py` | Count the reference positions of each partition (Table I). |
 
 Variable, column and file names are in Spanish, as in the main notebooks:
 - `coordenadas` = coordinates, `planta` = floor;

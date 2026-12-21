@@ -98,7 +98,15 @@ python scripts/collect_results.py --results results --out tables
 python scripts/latex_tables.py --tables tables
 ```
 
-The first script gathers the five datasets into a few CSV files, and the second writes the LaTeX rows of the tables. Point `--results` at `notebooks/results` to build them from your own runs.
+The first script gathers the five datasets into a few CSV files, and the second writes the LaTeX rows of Tables II to VI. Point `--results` at `notebooks/results` to build them from your own runs.
+
+Part of the tables comes from the additional analyses, which the first script reads from `revision/results` (change it with `--revision`):
+
+- the local baselines in Tables II and III (XGBoost with `min_child_weight = 1`);
+- the asterisks in Tables II, III and VI, from bootstrap intervals with 10000 resamples. The notebooks use 2000, and a few cells close to the limit change;
+- the measured traffic of XGBoost (all cycles) and KNN (clients and candidates that take part in each query) in Table V. The MLP traffic is analytic. `tables/comm.csv` keeps the estimates of the notebooks in the `*_formula` columns.
+
+The number of reference positions in Table I is in `revision/results/revision3/posiciones_tabla1.csv`.
 
 ## Citation
 
