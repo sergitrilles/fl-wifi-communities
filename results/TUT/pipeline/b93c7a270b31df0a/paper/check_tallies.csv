@@ -1,0 +1,4 @@
+concept,published,files used,source
+train / test samples,697 / 3951,697 / 3951,"Lohan et al., Data 2(4):32, 2017"
+MAC columns in the RSS files,991 APs heard (paper text),992 columns,Lohan et al. 2017
+value for an undetected AP,+100,+100,Lohan et al. 2017

@@ -1,5 +1,0 @@
-dataset,bloque,tarea,estrategia,implementacion,K,n_modelos,clientes_por_modelo,ciclos,mejor_ciclo,visitas_hasta_mejor,visitas_total,MB_enviado_hasta_mejor,MB_devuelto_hasta_mejor,MB_real_hasta_mejor,MB_real_todos_ciclos,MB_actual_formula,comm_MB_G7,tam_ensemble_final_MB,test_reproducido,test_referencia_pipeline,test_fila_seccion20,metrica
-SODIndoorLoc,xgb_ciclico,coordenadas,FG,XGBCiclicoV,,1,6.0,12,12.0,72,72,16.164998,16.605808,32.770806,32.770806,31.73832,31.73832,0.44081,23.461520740497274,23.461520740497274,23.461520740497274,RMSE
-SODIndoorLoc,xgb_ciclico,coordenadas,FG,XGBCiclico,,1,6.0,12,12.0,72,72,16.164998,16.605808,32.770806,32.770806,31.73832,31.73832,0.44081,23.461520740497274,23.461520740497274,23.461520740497274,RMSE
-SODIndoorLoc,xgb_ciclico,coordenadas,FC,XGBCiclicoV,8.0,8,1.625,12,11.0,142,156,7.234793,8.055215,15.290008,18.633927,16.40244,16.40244,,3.8809276069029908,3.8809276069029908,3.8809276069029908,RMSE
-SODIndoorLoc,xgb_ciclico,coordenadas,FC,XGBCiclico,8.0,8,1.625,12,11.0,142,156,7.234793,8.055215,15.290008,18.633927,16.40244,16.40244,,3.8809276069029908,3.8809276069029908,3.8809276069029908,RMSE

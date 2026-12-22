@@ -1,9 +1,0 @@
-dataset,bloque,tarea,conjunto,estrategia,familia,entrenamiento,K,router,inferencia,tau,k_vecinos,bytes_consulta_enviada,n_clientes_total,clientes_participantes_media,clientes_participantes_min,zonas_consultadas_media,KB_consulta_real_media,KB_consulta_real_P95,MB_test_real_total,KB_consulta_actual,MB_test_actual_total,KB_router_federado_actual,KB_router_federado_real,n_test
-TUT,knn_consulta,coordenadas,referencia,FG,fusion,base,,,,,3,3968,5,5.0,5.0,0.0,20.2,20.2,16.1802,20.2,16.1802,0.0,0.0,801
-TUT,knn_consulta,coordenadas,referencia,FC,fusion,base,7.0,central,duro,,3,3968,5,5.0,5.0,1.0,20.19208988764045,20.2,16.173864,20.2,16.1802,0.0,0.0,801
-TUT,knn_consulta,coordenadas,ampliada,FG,embedding,global,,,,,3,256,5,5.0,5.0,0.0,1.64,1.64,1.31364,20.2,16.1802,0.0,0.0,801
-TUT,knn_consulta,coordenadas,ampliada,FC,embedding,solape0.25,8.0,central,umbral,0.6,3,256,5,5.0,5.0,1.0,1.6355955056179776,1.64,1.310112,20.2,16.1802,0.0,0.0,801
-TUT,knn_consulta,planta,referencia,FG,fusion,base,,,,,3,3968,5,5.0,5.0,0.0,20.08,20.08,16.08408,20.08,16.08408,0.0,0.0,801
-TUT,knn_consulta,planta,referencia,FC,fusion,base,2.0,central,duro,,3,3968,5,5.0,5.0,1.0,20.08,20.08,16.08408,20.08,16.08408,0.0,0.0,801
-TUT,knn_consulta,planta,ampliada,FG,embedding,global,,,,,3,256,5,5.0,5.0,0.0,1.52,1.52,1.21752,20.08,16.08408,0.0,0.0,801
-TUT,knn_consulta,planta,ampliada,FC,embedding,solape0.25,10.0,central,duro,,3,256,5,5.0,5.0,1.0,1.5160449438202248,1.52,1.214352,20.08,16.08408,0.0,0.0,801

@@ -1,0 +1,3 @@
+dataset,task,model,comparison,config_set,unit,estimate,ci_low,ci_high,excludes_zero,value_a,value_b
+SODIndoorLoc,coordinates,xgboost,FC-LOCAL-COM_mcw1,reference,m,1.4652643867835815,1.1278438097791312,1.7848697855893325,True,3.880927606902994,2.4156632201194124
+SODIndoorLoc,coordinates,xgboost,FG-LOCAL-DEV_mcw1,reference,m,21.387114476747165,19.827749026506105,23.03478777863328,True,23.4615207949202,2.074406318173037

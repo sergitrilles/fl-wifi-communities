@@ -1,0 +1,5 @@
+dataset,block,task,strategy,implementation,K,n_models,clients_per_model,cycles,best_cycle,visits_until_best,visits_total,MB_sent_until_best,MB_returned_until_best,MB_real_until_best,MB_real_all_cycles,MB_actual_formula,comm_MB_G7,size_ensemble_final_MB,test_reproduced,test_reference_pipeline,test_row_section20,metric
+TUJI,xgb_cyclic,coordinates,FG,XGBCyclicV,,1,5.0,12,12.0,60,60,25.589592,26.506137,52.095729,52.095729,54.9927,54.9927,0.916545,3.327126235783896,3.327126235783896,3.327126235783896,RMSE
+TUJI,xgb_cyclic,coordinates,FG,XGBCyclic,,1,5.0,12,12.0,60,60,25.589592,26.506137,52.095729,52.095729,54.9927,54.9927,0.916545,3.327126235783896,3.327126235783896,3.327126235783896,RMSE
+TUJI,xgb_cyclic,coordinates,FC,XGBCyclicV,4.0,4,5.0,12,10.5,210,240,34.06036,35.412316,69.472676,91.63609,81.11736,81.11736,,2.917391434409939,2.917391434409939,2.917391434409939,RMSE
+TUJI,xgb_cyclic,coordinates,FC,XGBCyclic,4.0,4,5.0,12,10.5,210,240,34.06036,35.412316,69.472676,91.63609,81.11736,81.11736,,2.917391434409939,2.917391434409939,2.917391434409939,RMSE

@@ -1,9 +1,0 @@
-dataset,tarea,config,n_clientes,local_rounds,rondas_o_ciclos,mejor_ciclo,arboles_por_salida_ciclo_elegido,arboles_por_salida_max,arboles_CG,fraccion_del_maximo_%,ciclos_ref,mejor_ciclo_ref,arboles_por_salida_ciclo_elegido_ref,arboles_por_salida_ref
-DLULIB,coordenadas,ciclico ciclos=60 local_rounds=2,5,2,60,12,120,600.0,600.0,20.0,12,12,120,120.0
-DLULIB,planta,ciclico ciclos=40 local_rounds=2,5,2,40,17,170,400.0,400.0,42.5,12,12,120,120.0
-SODIndoorLoc,coordenadas,ciclico ciclos=34 local_rounds=2,6,2,34,24,288,408.0,400.0,70.58823529411765,12,12,144,144.0
-TUJI,coordenadas,ciclico ciclos=40 local_rounds=2,5,2,40,36,360,400.0,400.0,90.0,12,12,120,120.0
-TUT,coordenadas,ciclico ciclos=30 local_rounds=2,5,2,30,17,170,300.0,300.0,56.666666666666664,12,12,120,120.0
-TUT,planta,ciclico ciclos=80 local_rounds=1,5,1,80,16,80,400.0,400.0,20.0,12,12,60,60.0
-UJIIndoorLoc,coordenadas,ciclico ciclos=80 local_rounds=2,5,2,80,14,140,800.0,800.0,17.5,12,11,110,120.0
-UJIIndoorLoc,planta,ciclico ciclos=120 local_rounds=1,5,1,120,79,395,600.0,600.0,65.83333333333333,12,3,15,60.0

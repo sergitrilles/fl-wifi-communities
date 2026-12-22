@@ -1,0 +1,5 @@
+concept,published,files used,source
+train / validation samples,19937 / 1111,19937 / 1111,"UCI ML Repository, dataset 310"
+WAP,520,520,UCI
+buildings / floors,3 / 5,3 / 5,UCI
+train users,18,18,UCI (UserID table)

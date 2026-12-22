@@ -1,0 +1,43 @@
+model,task,strategy,origin,config,rounds_config,epochs_local,best_round_FG,n_models_zone,comm_training_MB,kb_per_query,raw_data_centralised_MB
+knn,coordinates,FG,reference,fusion | global,0,,,,0.0,12.2,0.0
+knn,coordinates,FG,selected,embedding | global,0,,,,0.0,12.2,0.0
+knn,coordinates,CC,reference,central | base,0,,,3.0,0.0,0.0,2.73104
+knn,coordinates,CC,selected,central | hp_own,0,,,9.0,0.0,0.0,2.73104
+knn,coordinates,FC,reference,fusion | base,0,,,3.0,0.0,12.2,0.0
+knn,coordinates,FC,selected,fusion | overlap0.25,0,,,9.0,0.0,12.2,0.0
+knn,floor,FG,reference,fusion | global,0,,,,0.0,10.48,0.0
+knn,floor,FG,selected,embedding | global,0,,,,0.0,10.48,0.0
+knn,floor,CC,reference,central | base,0,,,9.0,0.0,0.0,2.73104
+knn,floor,CC,selected,central | hp_own,0,,,5.0,0.0,0.0,2.73104
+knn,floor,FC,reference,fusion | base,0,,,9.0,0.0,10.48,0.0
+knn,floor,FC,selected,embedding | overlap0.5,0,,,3.0,0.0,10.48,0.0
+xgboost,coordinates,FG,reference,cyclic|cycles=12|lr=2|random | global,12,,11.0,,18.77028,0.0,0.0
+xgboost,coordinates,FG,selected,cyclic|cycles=24|lr=4|fixed | global,24,,13.0,,93.51624,0.0,0.0
+xgboost,coordinates,CC,reference,central | base,0,,,3.0,0.0,0.0,2.73104
+xgboost,coordinates,CC,selected,central | hp_own,0,,,3.0,0.0,0.0,2.73104
+xgboost,coordinates,FC,reference,cyclic|cycles=12|lr=2|random | base,12,,,7.0,17.550204,0.0,0.0
+xgboost,coordinates,FC,selected,cyclic|cycles=12|lr=2|random | base,12,,,7.0,17.550204,0.0,0.0
+xgboost,floor,FG,reference,cyclic|cycles=12|lr=1|random | global,12,,3.0,,1.4925,0.0,0.0
+xgboost,floor,FG,selected,cyclic|cycles=24|lr=4|random | global,24,,23.0,,80.24856,0.0,0.0
+xgboost,floor,CC,reference,central | base,0,,,2.0,0.0,0.0,2.73104
+xgboost,floor,CC,selected,central | base,0,,,3.0,0.0,0.0,2.73104
+xgboost,floor,FC,reference,cyclic|cycles=12|lr=1|random | base,12,,,8.0,2.7152039999999995,0.0,0.0
+xgboost,floor,FC,selected,cyclic|cycles=24|lr=4|random | overlap0.5,24,,,3.0,50.481744,0.0,0.0
+mlp,coordinates,FG,reference,FedAvg()|E=2|frac=1.0 | global,40,2.0,40.0,,479.44,0.0,0.0
+mlp,coordinates,FG,selected,FedProx(mu=0.01)|E=5|frac=1.0 | global,40,5.0,40.0,,479.44,0.0,0.0
+mlp,coordinates,CC,reference,central | base,0,,,3.0,0.0,0.0,2.73104
+mlp,coordinates,CC,selected,central | base,0,,,6.0,0.0,0.0,2.73104
+mlp,coordinates,FC,reference,FedAvg()|E=2|frac=1.0 | base,40,2.0,,2.0,767.104,0.0,0.0
+mlp,coordinates,FC,selected,FedAvg()|E=2|frac=0.6 | overlap0.5,40,2.0,,5.0,1246.544,0.0,0.0
+mlp,floor,FG,reference,FedAvg()|E=2|frac=1.0 | global,40,2.0,26.0,,492.4448,0.0,0.0
+mlp,floor,FG,selected,FedAvgM(beta=0.5)|E=5|frac=1.0 | global,40,5.0,27.0,,492.4448,0.0,0.0
+mlp,floor,CC,reference,central | base,0,,,3.0,0.0,0.0,2.73104
+mlp,floor,CC,selected,central | hp_own,0,,,3.0,0.0,0.0,2.73104
+mlp,floor,FC,reference,FedAvg()|E=2|frac=1.0 | base,40,2.0,,4.0,1378.84544,0.0,0.0
+mlp,floor,FC,selected,FedAdam(eta_s=0.01)|E=1|frac=1.0 | overlap0.25,40,1.0,,9.0,2757.6908799999997,0.0,0.0
+knn,coordinates,CG,reference,centralised,0,,,,0.0,0.0,2.73104
+knn,floor,CG,reference,centralised,0,,,,0.0,0.0,2.73104
+xgboost,coordinates,CG,reference,centralised,0,,,,0.0,0.0,2.73104
+xgboost,floor,CG,reference,centralised,0,,,,0.0,0.0,2.73104
+mlp,coordinates,CG,reference,centralised,0,,,,0.0,0.0,2.73104
+mlp,floor,CG,reference,centralised,0,,,,0.0,0.0,2.73104

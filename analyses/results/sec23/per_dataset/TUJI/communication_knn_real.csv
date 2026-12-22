@@ -1,0 +1,5 @@
+dataset,block,task,config_set,strategy,family,training,K,router,inference,tau,k_neighbours,bytes_query_sent,n_clients_total,clients_participants_mean,clients_participants_min,zones_queried_mean,KB_query_real_mean,KB_query_real_P95,MB_test_real_total,KB_query_actual,MB_test_actual_total,KB_router_federated_actual,KB_router_federated_real,n_test
+TUJI,knn_query,coordinates,reference,FG,fusion,base,,,,,7,1240,5,5.0,5.0,0.0,7.04,7.04,18.76864,7.04,18.76864,0.0,0.0,2666
+TUJI,knn_query,coordinates,reference,FC,fusion,base,7.0,central,hard,,7,1240,5,5.0,5.0,1.0,7.04,7.04,18.76864,7.04,18.76864,0.0,0.0,2666
+TUJI,knn_query,coordinates,extended,FG,embedding,global,,,,,7,256,5,5.0,5.0,0.0,2.12,2.12,5.65192,7.04,18.76864,0.0,0.0,2666
+TUJI,knn_query,coordinates,extended,FC,embedding,overlap0.5,9.0,central,hard,,7,256,5,5.0,5.0,1.0,2.12,2.12,5.65192,7.04,18.76864,0.0,0.0,2666

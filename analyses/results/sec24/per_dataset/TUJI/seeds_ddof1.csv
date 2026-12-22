@@ -1,0 +1,19 @@
+dataset,model,task,strategy,origin,kind_reference,config,seeds,n_seeds,test_mean,sd_ddof0,sd_ddof1,metric
+TUJI,knn,coordinates,FG,reference_equivalent,identical,fusion | global,[42],1,3.71645654196706,0.0,,RMSE
+TUJI,knn,coordinates,FG,selected,,embedding | global,[42],1,3.128810610875524,0.0,,RMSE
+TUJI,knn,coordinates,CC,reference_equivalent,identical,central | base,[42],1,3.5346278020184667,0.0,,RMSE
+TUJI,knn,coordinates,CC,selected,,central | overlap0.5,[42],1,3.419977778921368,0.0,,RMSE
+TUJI,knn,coordinates,FC,reference_equivalent,identical,fusion | base,[42],1,3.5346278020184667,0.0,,RMSE
+TUJI,knn,coordinates,FC,selected,,embedding | overlap0.5,[42],1,3.0389310437672066,0.0,,RMSE
+TUJI,xgboost,coordinates,FG,reference_equivalent,identical,cyclic|cycles=12|lr=2|random | global,"[7, 42, 2024]",3,3.31896938395561,0.02190263098478159,0.02682513496859376,RMSE
+TUJI,xgboost,coordinates,FG,selected,,cyclic|cycles=24|lr=4|fixed | global,"[7, 42, 2024]",3,3.0901624469261804,0.06861887416453788,0.08404061421368257,RMSE
+TUJI,xgboost,coordinates,CC,reference_equivalent,identical,central | base,"[7, 42, 2024]",3,2.42408813681325,0.005369517691778219,0.006576289254851777,RMSE
+TUJI,xgboost,coordinates,CC,selected,,central | overlap0.25,"[7, 42, 2024]",3,2.3877268176048276,0.003974318676224695,0.004867526415982005,RMSE
+TUJI,xgboost,coordinates,FC,reference_equivalent,identical,cyclic|cycles=12|lr=2|random | base,"[7, 42, 2024]",3,2.9056595854409224,0.012359068216317165,0.01513670541311324,RMSE
+TUJI,xgboost,coordinates,FC,selected,,cyclic|cycles=24|lr=4|fixed | overlap0.25,"[7, 42, 2024]",3,2.7726626428184677,0.018962747250687757,0.023224527442774784,RMSE
+TUJI,mlp,coordinates,FG,reference_equivalent,same family,FedAvg()|E=2|frac=1.0 | global,"[7, 42, 2024]",3,3.220862402858158,0.00718497891525721,0.008799766077517972,RMSE
+TUJI,mlp,coordinates,FG,selected,,FedAvgM(beta=0.5)|E=5|frac=1.0 | global,"[7, 42, 2024]",3,3.129791940468658,0.011694502555931133,0.014322782028852486,RMSE
+TUJI,mlp,coordinates,CC,reference_equivalent,identical,central | base,"[7, 42, 2024]",3,2.962006446824921,0.012944552488541976,0.015853774272801015,RMSE
+TUJI,mlp,coordinates,CC,selected,,central | base,"[42, 2024]",2,2.8431678216248986,0.0033463904358259633,0.00473251073934069,RMSE
+TUJI,mlp,coordinates,FC,reference_equivalent,same family,FedAvg()|E=2|frac=1.0 | base,"[7, 42, 2024]",3,3.1156414986793144,0.015720697281460257,0.019253843370168146,RMSE
+TUJI,mlp,coordinates,FC,selected,,FedAvgM(beta=0.5)|E=5|frac=1.0 | overlap0.25,"[42, 2024]",2,2.960379318714911,0.010806090747200292,0.015282120090925066,RMSE

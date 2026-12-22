@@ -1,0 +1,19 @@
+dataset,model,task,strategy,origin,kind_reference,config,seeds,n_seeds,test_mean,sd_ddof0,sd_ddof1,metric
+SODIndoorLoc,knn,coordinates,FG,reference_equivalent,identical,fusion | global,[42],1,2.484974893107822,0.0,,RMSE
+SODIndoorLoc,knn,coordinates,FG,selected,,fusion | global,[42],1,2.484974893107822,0.0,,RMSE
+SODIndoorLoc,knn,coordinates,CC,reference_equivalent,identical,central | base,[42],1,2.7454695638606585,0.0,,RMSE
+SODIndoorLoc,knn,coordinates,CC,selected,,central | base,[42],1,2.5739535406265186,0.0,,RMSE
+SODIndoorLoc,knn,coordinates,FC,reference_equivalent,identical,fusion | base,[42],1,2.7454695638606585,0.0,,RMSE
+SODIndoorLoc,knn,coordinates,FC,selected,,fusion | base,[42],1,2.5739535406265186,0.0,,RMSE
+SODIndoorLoc,xgboost,coordinates,FG,reference_equivalent,identical,cyclic|cycles=12|lr=2|random | global,"[7, 42, 2024]",3,23.28937544074949,0.7704216741903852,0.9435699942735961,RMSE
+SODIndoorLoc,xgboost,coordinates,FG,selected,,cyclic|cycles=24|lr=4|fixed | global,"[7, 42, 2024]",3,22.2538886854864,1.3849133899869706,1.6961655717080821,RMSE
+SODIndoorLoc,xgboost,coordinates,CC,reference_equivalent,identical,central | base,"[7, 42, 2024]",3,2.2164411734900784,0.0554699700613072,0.06793656134883098,RMSE
+SODIndoorLoc,xgboost,coordinates,CC,selected,,central | overlap0.25,"[7, 42, 2024]",3,1.983301629702597,0.025350015919565774,0.03104730198718332,RMSE
+SODIndoorLoc,xgboost,coordinates,FC,reference_equivalent,identical,cyclic|cycles=12|lr=2|random | base,"[7, 42, 2024]",3,3.917272878155686,0.028098946317449552,0.03441404039380392,RMSE
+SODIndoorLoc,xgboost,coordinates,FC,selected,,cyclic|cycles=24|lr=4|fixed | base,"[7, 42, 2024]",3,3.0456153119943363,0.023000688249265835,0.02816997497176512,RMSE
+SODIndoorLoc,mlp,coordinates,FG,reference_equivalent,same family,FedAvg()|E=2|frac=1.0 | global,"[7, 42, 2024]",3,16.563430211991776,0.07389624830588697,0.09050405112771447,RMSE
+SODIndoorLoc,mlp,coordinates,FG,selected,,FedProx(mu=0.01)|E=5|frac=0.6 | global,"[7, 42, 2024]",3,4.543029347098252,0.2914860076957307,0.3569959930077554,RMSE
+SODIndoorLoc,mlp,coordinates,CC,reference_equivalent,identical,central | base,"[7, 42, 2024]",3,2.8382482124233053,0.02198935309862065,0.026931347432754386,RMSE
+SODIndoorLoc,mlp,coordinates,CC,selected,,central | hp_own,"[7, 42, 2024]",3,2.372066054485472,0.01954687565259946,0.023939935707250306,RMSE
+SODIndoorLoc,mlp,coordinates,FC,reference_equivalent,same family,FedAvg()|E=2|frac=1.0 | base,"[7, 42, 2024]",3,2.69725729201903,0.07792485262578645,0.09543806360737736,RMSE
+SODIndoorLoc,mlp,coordinates,FC,selected,,FedAvgM(beta=0.9)|E=1|frac=1.0 | overlap0.5,"[7, 42, 2024]",3,3.009896628597788,0.28388884645340345,0.34769140873908017,RMSE

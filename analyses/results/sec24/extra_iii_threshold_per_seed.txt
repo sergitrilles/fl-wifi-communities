@@ -1,0 +1,9 @@
+dataset,model,task,strategy,inference_s42,seeds,taus,test_per_seed,sd_ddof1_same_rule
+DLULIB,xgboost,coordinates,CC,threshold@0.7,[7, 42, 2024],['threshold@0.8', 'threshold@0.7', 'threshold@0.8'],[4.0357, 4.0525, 4.0424],0.0085
+DLULIB,mlp,coordinates,CC,threshold@0.7,[7, 42, 2024],['threshold@0.8', 'threshold@0.7', 'threshold@0.7'],[4.1345, 4.1117, 4.1092],0.0139
+DLULIB,mlp,floor,CC,threshold@0.8,[7, 42, 2024],['threshold@0.7', 'threshold@0.8', 'threshold@0.7'],[0.9934, 0.9929, 0.9929],0.0003
+TUJI,mlp,coordinates,CC,threshold@0.6,[7, 42, 2024],['threshold@0.9', 'threshold@0.6', 'threshold@0.6'],[2.9171, 2.8398, 2.8465],0.0428
+TUJI,mlp,coordinates,FC,threshold@0.7,[7, 42, 2024],['threshold@0.8', 'threshold@0.7', 'threshold@0.7'],[3.0122, 2.9496, 2.9712],0.0318
+TUT,xgboost,floor,FC,threshold@0.9,[7, 42, 2024],['threshold@0.5', 'threshold@0.9', 'threshold@0.6'],[0.9388, 0.9638, 0.9338],0.0161
+TUT,mlp,coordinates,FC,threshold@0.6,[7, 42, 2024],['threshold@0.5', 'threshold@0.6', 'threshold@0.5'],[8.6831, 8.5051, 8.7479],0.1257
+TUT,mlp,floor,FC,threshold@0.5,[7, 42, 2024],['threshold@0.7', 'threshold@0.5', 'threshold@0.5'],[0.9663, 0.9663, 0.965],0.0007

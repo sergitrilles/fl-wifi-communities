@@ -1,9 +1,0 @@
-dataset,modelo,tarea,estrategia,inferencia_s42,semillas,taus,test_por_semilla,sd_ddof1_misma_regla
-DLULIB,xgboost,coordenadas,CC,umbral@0.7,[7, 42, 2024],['umbral@0.8', 'umbral@0.7', 'umbral@0.8'],[4.0357, 4.0525, 4.0424],0.0085
-DLULIB,mlp,coordenadas,CC,umbral@0.7,[7, 42, 2024],['umbral@0.8', 'umbral@0.7', 'umbral@0.7'],[4.1345, 4.1117, 4.1092],0.0139
-DLULIB,mlp,planta,CC,umbral@0.8,[7, 42, 2024],['umbral@0.7', 'umbral@0.8', 'umbral@0.7'],[0.9934, 0.9929, 0.9929],0.0003
-TUJI,mlp,coordenadas,CC,umbral@0.6,[7, 42, 2024],['umbral@0.9', 'umbral@0.6', 'umbral@0.6'],[2.9171, 2.8398, 2.8465],0.0428
-TUJI,mlp,coordenadas,FC,umbral@0.7,[7, 42, 2024],['umbral@0.8', 'umbral@0.7', 'umbral@0.7'],[3.0122, 2.9496, 2.9712],0.0318
-TUT,xgboost,planta,FC,umbral@0.9,[7, 42, 2024],['umbral@0.5', 'umbral@0.9', 'umbral@0.6'],[0.9388, 0.9638, 0.9338],0.0161
-TUT,mlp,coordenadas,FC,umbral@0.6,[7, 42, 2024],['umbral@0.5', 'umbral@0.6', 'umbral@0.5'],[8.6831, 8.5051, 8.7479],0.1257
-TUT,mlp,planta,FC,umbral@0.5,[7, 42, 2024],['umbral@0.7', 'umbral@0.5', 'umbral@0.5'],[0.9663, 0.9663, 0.965],0.0007

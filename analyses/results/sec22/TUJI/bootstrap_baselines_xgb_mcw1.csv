@@ -1,0 +1,3 @@
+dataset,task,model,comparison,config_set,unit,estimate,ci_low,ci_high,excludes_zero,value_a,value_b
+TUJI,coordinates,xgboost,FC-LOCAL-COM_mcw1,reference,m,0.2156004770710136,0.1650576652932717,0.2632445732082808,True,2.917391434409939,2.7017909573389254
+TUJI,coordinates,xgboost,FG-LOCAL-DEV_mcw1,reference,m,0.808477878554029,0.7389677723033911,0.8822035066750835,True,3.327126242978355,2.518648364424326

@@ -1,6 +1,0 @@
-dataset,sklearn,huellas_train,posiciones_xy_train,posiciones_planta_xy_train,huellas_val,posiciones_xy_val,posiciones_planta_xy_val,huellas_test,posiciones_xy_test,posiciones_planta_xy_test,posiciones_xy_total,posiciones_planta_xy_total,xy_test_en_train,xy_test_en_val,xy_val_en_train
-TUT,1.10.0,1340,1312,1312,536,532,532,801,784,784,2628,2628,0,0,0
-TUJI,1.10.0,4454,893,893,1779,356,356,2666,533,533,1782,1782,0,0,0
-UJIIndoorLoc,1.10.0,1313,81,86,526,44,44,789,67,69,181,199,5,3,3
-SODIndoorLoc,1.10.0,6130,233,233,2420,90,90,3680,142,142,465,465,0,0,0
-DLULIB,1.10.0,3162,135,161,1254,62,64,1824,90,96,249,321,14,9,15

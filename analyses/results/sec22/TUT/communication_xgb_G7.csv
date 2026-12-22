@@ -1,0 +1,5 @@
+dataset,task,strategy,K,comm_MB,best_round,n_models
+TUT,coordinates,FG,,29.11752,12.0,
+TUT,coordinates,FC,8.0,99.30972000000001,,8.0
+TUT,floor,FG,,20.3229,12.0,
+TUT,floor,FC,4.0,45.303960000000004,,4.0

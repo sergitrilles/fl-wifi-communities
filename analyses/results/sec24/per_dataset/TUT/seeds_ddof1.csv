@@ -1,0 +1,37 @@
+dataset,model,task,strategy,origin,kind_reference,config,seeds,n_seeds,test_mean,sd_ddof0,sd_ddof1,metric
+TUT,knn,coordinates,FG,reference_equivalent,identical,fusion | global,[42],1,9.574453878839991,0.0,,RMSE
+TUT,knn,coordinates,FG,selected,,embedding | global,[42],1,8.601941357200186,0.0,,RMSE
+TUT,knn,coordinates,CC,reference_equivalent,identical,central | base,[42],1,8.912597307067596,0.0,,RMSE
+TUT,knn,coordinates,CC,selected,,central | hp_own,[42],1,9.190000047693223,0.0,,RMSE
+TUT,knn,coordinates,FC,reference_equivalent,identical,fusion | base,[42],1,8.914570320877177,0.0,,RMSE
+TUT,knn,coordinates,FC,selected,,embedding | overlap0.25,[42],1,8.454663193880343,0.0,,RMSE
+TUT,knn,floor,FG,reference_equivalent,identical,fusion | global,[42],1,0.9438202247191011,0.0,,FDR
+TUT,knn,floor,FG,selected,,embedding | global,[42],1,0.9650436953807741,0.0,,FDR
+TUT,knn,floor,CC,reference_equivalent,identical,central | base,[42],1,0.9450686641697877,0.0,,FDR
+TUT,knn,floor,CC,selected,,central | overlap0.25,[42],1,0.9375780274656679,0.0,,FDR
+TUT,knn,floor,FC,reference_equivalent,identical,fusion | base,[42],1,0.9450686641697877,0.0,,FDR
+TUT,knn,floor,FC,selected,,embedding | overlap0.25,[42],1,0.9700374531835206,0.0,,FDR
+TUT,xgboost,coordinates,FG,reference_equivalent,identical,cyclic|cycles=12|lr=2|random | global,"[7, 42, 2024]",3,16.271743400556172,0.10859603819580932,0.13300244083376256,RMSE
+TUT,xgboost,coordinates,FG,selected,,cyclic|cycles=24|lr=2|fixed | global,"[7, 42, 2024]",3,15.615323895035736,0.12292842023008882,0.15055595222507134,RMSE
+TUT,xgboost,coordinates,CC,reference_equivalent,identical,central | base,"[7, 42, 2024]",3,8.121614572489037,0.04995958390874116,0.061187744169088495,RMSE
+TUT,xgboost,coordinates,CC,selected,,central | base,"[7, 42, 2024]",3,8.697429221556451,0.028185787386694867,0.03452039854798828,RMSE
+TUT,xgboost,coordinates,FC,reference_equivalent,identical,cyclic|cycles=12|lr=2|random | base,"[7, 42, 2024]",3,10.011080810285174,0.08427347823114995,0.10321351025793161,RMSE
+TUT,xgboost,coordinates,FC,selected,,cyclic|cycles=24|lr=2|fixed | overlap0.5,"[7, 42, 2024]",3,9.388543159007407,0.01436663821776633,0.017595466476347712,RMSE
+TUT,xgboost,floor,FG,reference_equivalent,identical,cyclic|cycles=12|lr=1|random | global,"[7, 42, 2024]",3,0.9450686641697877,0.00529668000888801,0.006487081676287946,FDR
+TUT,xgboost,floor,FG,selected,,cyclic|cycles=24|lr=1|random | global,"[7, 42, 2024]",3,0.9483978360382855,0.005028317092631961,0.00615840557093166,FDR
+TUT,xgboost,floor,CC,reference_equivalent,identical,central | base,"[7, 42, 2024]",3,0.974615064502705,0.0005885200009875566,0.0007207868529208829,FDR
+TUT,xgboost,floor,CC,selected,,central | fine_tune,"[7, 42, 2024]",3,0.9683728672492719,0.0005885200009875566,0.0007207868529208829,FDR
+TUT,xgboost,floor,FC,reference_equivalent,same family,cyclic|cycles=12|lr=1|random | base,"[7, 42, 2024]",3,0.9334165626300458,0.006632283583233107,0.008122855304179378,FDR
+TUT,xgboost,floor,FC,selected,,cyclic|cycles=24|lr=1|random | base,[42],1,0.9637952559300874,0.0,,FDR
+TUT,mlp,coordinates,FG,reference_equivalent,same family,FedAvg()|E=2|frac=1.0 | global,"[7, 42, 2024]",3,10.467608915853637,0.11368060344039867,0.1392297360403293,RMSE
+TUT,mlp,coordinates,FG,selected,,FedProx(mu=0.001)|E=5|frac=1.0 | global,"[7, 42, 2024]",3,9.278445175772395,0.032408217517038304,0.03969179819493572,RMSE
+TUT,mlp,coordinates,CC,reference_equivalent,identical,central | base,"[7, 42, 2024]",3,8.078359564518387,0.022935976135618864,0.02809071914245908,RMSE
+TUT,mlp,coordinates,CC,selected,,central | hp_own,"[7, 42, 2024]",3,8.213003668752851,0.007132134887539571,0.008735045625587117,RMSE
+TUT,mlp,coordinates,FC,reference_equivalent,same family,FedAvg()|E=2|frac=1.0 | base,"[7, 42, 2024]",3,8.383841166609994,0.04754738994496943,0.05823342198315732,RMSE
+TUT,mlp,coordinates,FC,selected,,FedProx(mu=0.001)|E=5|frac=1.0 | overlap0.5,[42],1,8.505112711105959,0.0,,RMSE
+TUT,mlp,floor,FG,reference_equivalent,same family,FedAvg()|E=2|frac=1.0 | global,"[7, 42, 2024]",3,0.9654598418643362,0.0015570775642005622,0.001907022761113546,FDR
+TUT,mlp,floor,FG,selected,,FedAvg()|E=2|frac=1.0 | global,"[7, 42, 2024]",3,0.9654598418643362,0.0015570775642005622,0.001907022761113546,FDR
+TUT,mlp,floor,CC,reference_equivalent,identical,central | base,"[7, 42, 2024]",3,0.9633791094465253,0.0015570775642005622,0.001907022761113546,FDR
+TUT,mlp,floor,CC,selected,,central | hp_own,"[7, 42, 2024]",3,0.9642114024136497,0.0011770400019751133,0.0014415737058417657,FDR
+TUT,mlp,floor,FC,reference_equivalent,identical,FedAvg()|E=2|frac=1.0 | base,"[7, 42, 2024]",3,0.9700374531835206,0.0020386930859618677,0.0024968789013732895,FDR
+TUT,mlp,floor,FC,selected,,FedAdam(eta_s=0.01)|E=1|frac=1.0 | base,"[42, 2024]",2,0.9656679151061174,0.0006242197253433224,0.0008827800014813349,FDR

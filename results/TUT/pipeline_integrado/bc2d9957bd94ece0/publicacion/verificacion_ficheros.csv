@@ -1,9 +1,0 @@
-fichero,bytes,sha256,coincide
-Training_rss_21Aug17.csv,2765696,3bafbedc75fa14d4…,True
-Training_coordinates_21Aug17.csv,11798,003f6f9ec46f48b4…,True
-Training_device_21Aug17.csv,10017,4c0d9e4e75ab041d…,True
-Training_date_21Aug17.csv,13940,424c1ffe313fe450…,True
-Test_rss_21Aug17.csv,15677577,1bf4993edb835e63…,True
-Test_coordinates_21Aug17.csv,67030,4254f2cf777fc278…,True
-Test_device_21Aug17.csv,55528,f06983b3269c35a7…,True
-Test_date_21Aug17.csv,79020,38900ada43241528…,True

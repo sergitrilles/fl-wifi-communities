@@ -1,0 +1,5 @@
+dataset,task,strategy,K,comm_MB,best_round,n_models
+UJIIndoorLoc,coordinates,FG,,18.77028,11.0,
+UJIIndoorLoc,coordinates,FC,7.0,17.550204,,7.0
+UJIIndoorLoc,floor,FG,,1.4925,3.0,
+UJIIndoorLoc,floor,FC,9.0,2.7152039999999995,,8.0

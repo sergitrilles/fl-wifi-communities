@@ -1,0 +1,9 @@
+dataset,block,task,config_set,strategy,family,training,K,router,inference,tau,k_neighbours,bytes_query_sent,n_clients_total,clients_participants_mean,clients_participants_min,zones_queried_mean,KB_query_real_mean,KB_query_real_P95,MB_test_real_total,KB_query_actual,MB_test_actual_total,KB_router_federated_actual,KB_router_federated_real,n_test
+UJIIndoorLoc,knn_query,coordinates,reference,FG,fusion,base,,,,,15,2080,5,5.0,5.0,0.0,12.2,12.2,9.6258,12.2,9.6258,0.0,0.0,789
+UJIIndoorLoc,knn_query,coordinates,reference,FC,fusion,base,3.0,central,hard,,15,2080,5,3.5918884664131814,3.0,1.0,8.467386565272497,9.52,6.680768,12.2,9.6258,0.0,0.0,789
+UJIIndoorLoc,knn_query,coordinates,extended,FG,embedding,global,,,,,15,512,5,5.0,5.0,0.0,4.36,4.36,3.44004,12.2,9.6258,0.0,0.0,789
+UJIIndoorLoc,knn_query,coordinates,extended,FC,fusion,overlap0.25,10.0,central,soft,,15,2080,5,4.922686945500634,4.0,9.1191381495564,17.700390367553865,18.752,13.965608,12.2,9.6258,0.0,0.0,789
+UJIIndoorLoc,knn_query,floor,reference,FG,fusion,base,,,,,1,2080,5,5.0,5.0,0.0,10.48,10.48,8.26872,10.48,8.26872,0.0,0.0,789
+UJIIndoorLoc,knn_query,floor,reference,FC,fusion,base,10.0,central,hard,,1,2080,5,3.122940430925222,2.0,1.0,6.545683143219265,8.384,5.164544,10.48,8.26872,0.0,0.0,789
+UJIIndoorLoc,knn_query,floor,extended,FG,embedding,global,,,,,1,256,5,5.0,5.0,0.0,1.36,1.36,1.07304,10.48,8.26872,0.0,0.0,789
+UJIIndoorLoc,knn_query,floor,extended,FC,embedding,overlap0.5,3.0,central,soft,,1,256,5,5.0,5.0,2.922686945500634,1.4830519645120406,1.488,1.170128,10.48,8.26872,0.0,0.0,789

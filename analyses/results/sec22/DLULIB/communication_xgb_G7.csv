@@ -1,0 +1,5 @@
+dataset,task,strategy,K,comm_MB,best_round,n_models
+DLULIB,coordinates,FG,,55.75422,12.0,
+DLULIB,coordinates,FC,3.0,71.46108,,3.0
+DLULIB,floor,FG,,13.45662,12.0,
+DLULIB,floor,FC,4.0,24.10656,,4.0

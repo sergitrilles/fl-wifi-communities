@@ -1,5 +1,0 @@
-dataset,bloque,tarea,estrategia,implementacion,K,n_modelos,clientes_por_modelo,ciclos,mejor_ciclo,visitas_hasta_mejor,visitas_total,MB_enviado_hasta_mejor,MB_devuelto_hasta_mejor,MB_real_hasta_mejor,MB_real_todos_ciclos,MB_actual_formula,comm_MB_G7,tam_ensemble_final_MB,test_reproducido,test_referencia_pipeline,test_fila_seccion20,metrica
-TUJI,xgb_ciclico,coordenadas,FG,XGBCiclicoV,,1,5.0,12,12.0,60,60,25.589592,26.506137,52.095729,52.095729,54.9927,54.9927,0.916545,3.327126235783896,3.327126235783896,3.327126235783896,RMSE
-TUJI,xgb_ciclico,coordenadas,FG,XGBCiclico,,1,5.0,12,12.0,60,60,25.589592,26.506137,52.095729,52.095729,54.9927,54.9927,0.916545,3.327126235783896,3.327126235783896,3.327126235783896,RMSE
-TUJI,xgb_ciclico,coordenadas,FC,XGBCiclicoV,4.0,4,5.0,12,10.5,210,240,34.06036,35.412316,69.472676,91.63609,81.11736,81.11736,,2.917391434409939,2.917391434409939,2.917391434409939,RMSE
-TUJI,xgb_ciclico,coordenadas,FC,XGBCiclico,4.0,4,5.0,12,10.5,210,240,34.06036,35.412316,69.472676,91.63609,81.11736,81.11736,,2.917391434409939,2.917391434409939,2.917391434409939,RMSE

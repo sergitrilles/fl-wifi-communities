@@ -1,0 +1,266 @@
+{
+ "knn|coordinates|FG": {
+  "fam": {
+   "kind": "embedding"
+  },
+  "training": "global",
+  "K": null,
+  "router": null,
+  "inference": null,
+  "tau": null,
+  "family": "embedding",
+  "val": 7.396235132284999,
+  "test": 8.601941357200186
+ },
+ "knn|coordinates|CC": {
+  "fam": null,
+  "training": "hp_own",
+  "K": 7,
+  "router": "central",
+  "inference": "threshold@0.6",
+  "tau": 0.6,
+  "family": "central",
+  "val": 8.265421365195284,
+  "test": 9.190000047693223
+ },
+ "knn|coordinates|FC": {
+  "fam": {
+   "kind": "embedding"
+  },
+  "training": "overlap0.25",
+  "K": 8,
+  "router": "central",
+  "inference": "threshold@0.6",
+  "tau": 0.6,
+  "family": "embedding",
+  "val": 7.005974535868367,
+  "test": 8.454663193880343
+ },
+ "knn|floor|FG": {
+  "fam": {
+   "kind": "embedding"
+  },
+  "training": "global",
+  "K": null,
+  "router": null,
+  "inference": null,
+  "tau": null,
+  "family": "embedding",
+  "val": 0.9552238805970149,
+  "test": 0.9650436953807741
+ },
+ "knn|floor|CC": {
+  "fam": null,
+  "training": "overlap0.25",
+  "K": 8,
+  "router": "central",
+  "inference": "soft",
+  "tau": null,
+  "family": "central",
+  "val": 0.9347014925373134,
+  "test": 0.9375780274656679
+ },
+ "knn|floor|FC": {
+  "fam": {
+   "kind": "embedding"
+  },
+  "training": "overlap0.25",
+  "K": 10,
+  "router": "central",
+  "inference": "hard",
+  "tau": null,
+  "family": "embedding",
+  "val": 0.9701492537313433,
+  "test": 0.9700374531835206
+ },
+ "xgboost|coordinates|FG": {
+  "fam": {
+   "kind": "cyclic",
+   "cycles": 24,
+   "order": "fixed",
+   "params": {
+    "local_rounds": 2
+   }
+  },
+  "training": "global",
+  "K": null,
+  "router": null,
+  "inference": null,
+  "tau": null,
+  "family": "cyclic|cycles=24|lr=2|fixed",
+  "val": 14.244453025342874,
+  "test": 15.47658261238836
+ },
+ "xgboost|coordinates|CC": {
+  "fam": null,
+  "training": "base",
+  "K": 3,
+  "router": "central",
+  "inference": "threshold@0.7",
+  "tau": 0.7,
+  "family": "central",
+  "val": 6.960690934878533,
+  "test": 8.695048423170592
+ },
+ "xgboost|coordinates|FC": {
+  "fam": {
+   "kind": "cyclic",
+   "cycles": 24,
+   "order": "fixed",
+   "params": {
+    "local_rounds": 2
+   }
+  },
+  "training": "overlap0.5",
+  "K": 8,
+  "router": "central",
+  "inference": "hard",
+  "tau": null,
+  "family": "cyclic|cycles=24|lr=2|fixed",
+  "val": 8.78219493907657,
+  "test": 9.377799990035781
+ },
+ "xgboost|floor|FG": {
+  "fam": {
+   "kind": "cyclic",
+   "cycles": 24,
+   "order": "random",
+   "params": {
+    "local_rounds": 1
+   }
+  },
+  "training": "global",
+  "K": null,
+  "router": null,
+  "inference": null,
+  "tau": null,
+  "family": "cyclic|cycles=24|lr=1|random",
+  "val": 0.9533582089552238,
+  "test": 0.9525593008739076
+ },
+ "xgboost|floor|CC": {
+  "fam": null,
+  "training": "fine_tune",
+  "K": 3,
+  "router": "central",
+  "inference": "soft",
+  "tau": null,
+  "family": "central",
+  "val": 0.9720149253731343,
+  "test": 0.968789013732834
+ },
+ "xgboost|floor|FC": {
+  "fam": {
+   "kind": "cyclic",
+   "cycles": 24,
+   "order": "random",
+   "params": {
+    "local_rounds": 1
+   }
+  },
+  "training": "base",
+  "K": 4,
+  "router": "central",
+  "inference": "threshold@0.9",
+  "tau": 0.9,
+  "family": "cyclic|cycles=24|lr=1|random",
+  "val": 0.9626865671641791,
+  "test": 0.9637952559300874
+ },
+ "mlp|coordinates|FG": {
+  "fam": {
+   "kind": "fedopt",
+   "algorithm": "FedProx",
+   "options": {
+    "mu": 0.001
+   },
+   "E": 5,
+   "fraction": 1.0
+  },
+  "training": "global",
+  "K": null,
+  "router": null,
+  "inference": null,
+  "tau": null,
+  "family": "FedProx(mu=0.001)|E=5|frac=1.0",
+  "val": 7.923189593764067,
+  "test": 9.260216471084405
+ },
+ "mlp|coordinates|CC": {
+  "fam": null,
+  "training": "hp_own",
+  "K": 7,
+  "router": "central",
+  "inference": "threshold@0.6",
+  "tau": 0.6,
+  "family": "central",
+  "val": 7.170350959331778,
+  "test": 8.214530018127876
+ },
+ "mlp|coordinates|FC": {
+  "fam": {
+   "kind": "fedopt",
+   "algorithm": "FedProx",
+   "options": {
+    "mu": 0.001
+   },
+   "E": 5,
+   "fraction": 1.0
+  },
+  "training": "overlap0.5",
+  "K": 7,
+  "router": "central",
+  "inference": "threshold@0.6",
+  "tau": 0.6,
+  "family": "FedProx(mu=0.001)|E=5|frac=1.0",
+  "val": 6.940223662041093,
+  "test": 8.505112711105959
+ },
+ "mlp|floor|FG": {
+  "fam": {
+   "kind": "fedopt",
+   "algorithm": "FedAvg",
+   "options": {},
+   "E": 2,
+   "fraction": 1.0
+  },
+  "training": "global",
+  "K": null,
+  "router": null,
+  "inference": null,
+  "tau": null,
+  "family": "FedAvg()|E=2|frac=1.0",
+  "val": 0.9682835820895522,
+  "test": 0.9650436953807741
+ },
+ "mlp|floor|CC": {
+  "fam": null,
+  "training": "hp_own",
+  "K": 2,
+  "router": "central",
+  "inference": "hard",
+  "tau": null,
+  "family": "central",
+  "val": 0.9645522388059702,
+  "test": 0.9650436953807741
+ },
+ "mlp|floor|FC": {
+  "fam": {
+   "kind": "fedopt",
+   "algorithm": "FedAdam",
+   "options": {
+    "eta_s": 0.01
+   },
+   "E": 1,
+   "fraction": 1.0
+  },
+  "training": "base",
+  "K": 6,
+  "router": "central",
+  "inference": "threshold@0.5",
+  "tau": 0.5,
+  "family": "FedAdam(eta_s=0.01)|E=1|frac=1.0",
+  "val": 0.9757462686567164,
+  "test": 0.9662921348314607
+ }
+}

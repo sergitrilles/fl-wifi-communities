@@ -1,7 +1,0 @@
-tablas,dataset,tarea,modelo,comparacion,conjunto,unidad,estimacion,ic_inf_2000,ic_sup_2000,ic_inf,ic_sup,p_bootstrap,direccion
-(no está en el artículo),TUT,planta,xgboost,FG-LOCAL-DEV,referencia,puntos FDR,1.6229712858926382,0.0,3.1328320802004983,0.1240656353679456,3.164556962025311,0.0458,pasa a excluir 0 con 10000
-"II,S2",DLULIB,coordenadas,mlp,CC-CG,referencia,m,0.2005406205741744,-0.0017020574029574,0.405774448987809,0.0012789025417103,0.405934652881951,0.0492,pasa a excluir 0 con 10000
-"III,S3",DLULIB,planta,mlp,FC-FG,referencia,puntos FDR,-0.3837719298245612,-0.8143613012049796,-0.0514403292181109,-0.8230816210792615,0.0,0.0548,deja de excluir 0 con 10000
-S1,TUT,planta,xgboost,FG-LOCAL-DEV_mcw1,referencia,puntos FDR,1.6229712858926382,0.0,3.1328320802004983,0.1240656353679456,3.164556962025311,0.0458,pasa a excluir 0 con 10000
-S2,UJIIndoorLoc,coordenadas,xgboost,FC-CC,referencia,m,1.156861870363015,-0.0255814792721076,2.409638860992028,0.0020994042106144,2.3475529804669213,0.049,pasa a excluir 0 con 10000
-VI,UJIIndoorLoc,coordenadas,mlp,FC_ampl-FC_ref,ampliada_vs_referencia,m,-0.969193522359344,-2.017684757752696,-0.0022400618092234,-2.0229721622958508,0.0033246174548786,0.051,deja de excluir 0 con 10000

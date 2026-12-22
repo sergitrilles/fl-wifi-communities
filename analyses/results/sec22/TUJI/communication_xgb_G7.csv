@@ -1,0 +1,3 @@
+dataset,task,strategy,K,comm_MB,best_round,n_models
+TUJI,coordinates,FG,,54.9927,12.0,
+TUJI,coordinates,FC,4.0,81.11736,,4.0

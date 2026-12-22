@@ -1,0 +1,3 @@
+dataset,task,strategy,K,comm_MB,best_round,n_models
+SODIndoorLoc,coordinates,FG,,31.73832,12.0,
+SODIndoorLoc,coordinates,FC,8.0,16.40244,,8.0

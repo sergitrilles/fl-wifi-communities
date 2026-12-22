@@ -2,7 +2,7 @@
 
 Code and results for the paper *Federated and Cluster-Aware Wi-Fi Fingerprinting: Spatial Communities for Indoor Localization With Heterogeneous Devices*, submitted to IEEE Sensors Journal.
 
-We compare four ways of training a Wi-Fi fingerprinting model:
+Four ways of training a Wi-Fi fingerprinting model are compared:
 
 | | one global model | one model per spatial community |
 |---|---|---|
@@ -14,16 +14,13 @@ Communities come from K-means on the training reference positions (K = 2..10). A
 ## Contents
 
 ```
-notebooks/            one notebook per dataset, each self-contained (preparation, training, evaluation)
-notebooks/executed/   the same notebooks with their outputs
+notebooks/   one notebook per dataset (preparation, training, evaluation)
 results/     outputs of the runs reported in the paper
-scripts/     collect the results into the paper tables
-revision/    additional analyses for the revision (see revision/README.md)
+scripts/     build the paper tables from results/
+analyses/    additional analyses: bootstrap tests, local baselines, other partitions (see analyses/README.md)
 ```
 
-Each notebook does everything for its dataset: it reads the original files, selects the subset, makes the train/validation/test split, fits the communities, tunes and trains the models, and writes the tables and figures. Sections 20 and 21 (extended search of federated variants and the analyses in the discussion) can be switched off with `EJECUTAR_AMPLIACIONES = False` and `EJECUTAR_PUBLICACION = False`.
-
-Most variable names and output files are in Spanish (`coordenadas` = coordinates, `planta` = floor, `ampliaciones` = extended search, `publicacion` = analyses for the paper).
+Each notebook does everything for its dataset: it reads the original files, selects the subset, makes the train/validation/test split, fits the communities, tunes and trains the models, and writes the tables. Section 20 (extended search of federated and routing variants) and section 21 (analyses in the discussion) can be switched off with `RUN_EXTENDED = False` and `RUN_PAPER = False`.
 
 ## Data
 
@@ -37,11 +34,11 @@ The datasets are not included. Download them from the original sources and put t
 | SODIndoorLoc | `Training_HCXY_All_30.csv`, `Testing_HCXY_All.csv` | Bi et al. (2022), [doi:10.1186/s43020-022-00086-y](https://doi.org/10.1186/s43020-022-00086-y); data: [github.com/renwudao24/SODIndoorLoc](https://github.com/renwudao24/SODIndoorLoc) |
 | DLULIB | `DLULIB.zip`, or `Training_DLULIB_Floor{1,2}_All_20.xlsx` and `Testing_DLULIB_Floor{1,2}.xlsx` | Nguyen-Huu et al. (2026), [doi:10.1016/j.dib.2026.113292](https://doi.org/10.1016/j.dib.2026.113292); data: [zenodo.org/records/19434712](https://zenodo.org/records/19434712) |
 
-Section 21 of each notebook writes `publicacion/verificacion_ficheros.csv` with the size and SHA-256 of every input file, so you can check that you have the same versions we used.
+`paper/check_files.csv` in each results folder lists the size and SHA-256 of every input file, so you can check that you have the same versions.
 
 Subsets (see the paper for details):
 
-- TUT: five devices with most fingerprints, five floors.
+- TUT: the five devices with most fingerprints, five floors.
 - TUJI1: all fingerprints, one floor.
 - UJIIndoorLoc: building 1, floors 0 and 1, devices 6, 7, 13, 14 and 17, duplicates removed, coordinates projected to UTM 30N.
 - SODIndoorLoc: HCXY building, raw acquisitions.
@@ -56,9 +53,9 @@ conda env create -f environment.yml
 conda activate fl-wifi
 ```
 
-or `pip install -r requirements.txt` in a Python 3.12 environment. Install the PyTorch build that matches your CUDA version if you want to train the MLPs on GPU; on CPU they also run, only slower.
+or `pip install -r requirements.txt` in a Python 3.12 environment. Install the PyTorch build that matches your CUDA version to train the MLPs on GPU; they also run on CPU, more slowly.
 
-Use the pinned versions, scikit-learn in particular. The train/validation/test split and the K-means communities depend on it: with scikit-learn older than 1.7 the split is different and the numbers will not match. GPU training of the MLPs is not bit-for-bit deterministic, so expect small differences there even with the same split.
+Use the pinned versions, scikit-learn in particular. The split and the K-means communities depend on it: with scikit-learn older than 1.7 the split is different and the numbers will not match. GPU training of the MLPs is not bit-for-bit deterministic, so small differences remain even with the same split.
 
 ## Running
 
@@ -69,27 +66,25 @@ jupyter nbconvert --to notebook --execute TUT.ipynb --output TUT_executed.ipynb
 
 or open the notebook and run all cells. Set `TARGET_GPU` and `XGB_DEVICE` in the first cell. A full run, sections 20 and 21 included, took between 50 and 85 minutes per dataset on our machine.
 
-Outputs go to `notebooks/results/<dataset>/pipeline_integrado/<signature>/`. The signature is a hash of the prepared data and the parameters, so runs with different settings never overwrite each other. If you get the same folder name as in `results/`, your split and configuration are identical to ours:
+Outputs go to `notebooks/results/<dataset>/pipeline/<signature>/`. The signature is a hash of the prepared data and the parameters (saved in `config_run.json`), so runs with different settings do not overwrite each other. If you get the same folder name as in `results/`, your split and configuration are the same as ours:
 
 | Dataset | Folder |
 |---|---|
-| TUT | `bc2d9957bd94ece0` |
-| TUJI1 | `16da9aa3d51e1b55` |
-| UJIIndoorLoc | `94ea33a875506b17` |
-| SODIndoorLoc | `3a6e2916e17a0690` |
-| DLULIB | `7ef1edf3902a038d` |
+| TUT | `b93c7a270b31df0a` |
+| TUJI1 | `050f48d4fb56f74a` |
+| UJIIndoorLoc | `42b4c0b531c790be` |
+| SODIndoorLoc | `7e4296224e0afc57` |
+| DLULIB | `6f76e6eba62dbc78` |
 
-With `REUTILIZAR_RESULTADOS = True` (the default), a notebook reuses whatever it finds in its results folder. Copying `results/` to `notebooks/results/` therefore lets you rerun a notebook and get all tables and figures in a few minutes without training anything. The notebooks in `notebooks/executed/` were produced this way from the final run, which is why the training times printed in them are close to zero; the real times are in `summary/todas_las_ejecuciones.csv`.
+Main files in each folder:
 
-The main files in each folder are:
+- `summary/extended_{coordinates,floor}_test.csv`: test metrics of each strategy with the K selected on validation.
+- `summary/all_runs.csv`: every model, strategy and K, on validation and test, with training times.
+- `summary/router_per_K.csv`: router accuracy for each K.
+- `extended/`: extended search of federated and routing variants (`results.jsonl` is the full log).
+- `paper/`: bootstrap tests, selection bias, federated router and communication cost.
 
-- `summary/extendida_{coordenadas,planta}_test.csv`: test metrics of each strategy with the K selected on validation.
-- `summary/todas_las_ejecuciones.csv`: every model, strategy and K, on validation and test.
-- `summary/router_por_K.csv`: router accuracy for each K.
-- `ampliaciones/`: extended search of federated and routing variants.
-- `publicacion/`: bootstrap tests, selection bias, federated router and communication cost.
-
-The configurations equivalent to the original pipeline (the reference federated family at the K chosen on validation, and the CC model at its K) are evaluated at the end of section 20, so they are candidates in the final selection from the first run. In the first release they were only added in section 21, and a second run that reused `resultados.jsonl` selected a different configuration in one case (UJIIndoorLoc, XGBoost FC, coordinates: cyclic XGBoost with 12 cycles, test RMSE 9.27 m, instead of bagging, 9.16 m). The paper, the executed notebooks and the files in `results/` come from the second run. `scripts/regenerate_extended_summaries.py` rebuilds the `ampliaciones/` tables from the complete log with the same rules as the notebooks.
+Section 20 also evaluates the configurations equivalent to the original pipeline (the reference federated family at the K chosen on validation, and the CC model at its K), so they are candidates in the final selection. `scripts/regenerate_extended_summaries.py` rebuilds the `extended/` tables from `results.jsonl` with the same selection rules as the notebooks.
 
 ## Paper tables
 
@@ -100,13 +95,13 @@ python scripts/latex_tables.py --tables tables
 
 The first script gathers the five datasets into a few CSV files, and the second writes the LaTeX rows of Tables II to VI. Point `--results` at `notebooks/results` to build them from your own runs.
 
-Part of the tables comes from the additional analyses, which the first script reads from `revision/results` (change it with `--revision`):
+Some values come from `analyses/results` (change it with `--analyses`):
 
 - the local baselines in Tables II and III (XGBoost with `min_child_weight = 1`);
 - the asterisks in Tables II, III and VI, from bootstrap intervals with 10000 resamples. The notebooks use 2000, and a few cells close to the limit change;
 - the measured traffic of XGBoost (all cycles) and KNN (clients and candidates that take part in each query) in Table V. The MLP traffic is analytic. `tables/comm.csv` keeps the estimates of the notebooks in the `*_formula` columns.
 
-The number of reference positions in Table I is in `revision/results/revision3/posiciones_tabla1.csv`.
+The number of reference positions in Table I is in `analyses/results/sec24/positions_table1.csv`.
 
 ## Citation
 

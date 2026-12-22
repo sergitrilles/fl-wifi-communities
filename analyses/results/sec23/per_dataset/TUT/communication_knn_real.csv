@@ -1,0 +1,9 @@
+dataset,block,task,config_set,strategy,family,training,K,router,inference,tau,k_neighbours,bytes_query_sent,n_clients_total,clients_participants_mean,clients_participants_min,zones_queried_mean,KB_query_real_mean,KB_query_real_P95,MB_test_real_total,KB_query_actual,MB_test_actual_total,KB_router_federated_actual,KB_router_federated_real,n_test
+TUT,knn_query,coordinates,reference,FG,fusion,base,,,,,3,3968,5,5.0,5.0,0.0,20.2,20.2,16.1802,20.2,16.1802,0.0,0.0,801
+TUT,knn_query,coordinates,reference,FC,fusion,base,7.0,central,hard,,3,3968,5,5.0,5.0,1.0,20.19208988764045,20.2,16.173864,20.2,16.1802,0.0,0.0,801
+TUT,knn_query,coordinates,extended,FG,embedding,global,,,,,3,256,5,5.0,5.0,0.0,1.64,1.64,1.31364,20.2,16.1802,0.0,0.0,801
+TUT,knn_query,coordinates,extended,FC,embedding,overlap0.25,8.0,central,threshold,0.6,3,256,5,5.0,5.0,1.0,1.6355955056179776,1.64,1.310112,20.2,16.1802,0.0,0.0,801
+TUT,knn_query,floor,reference,FG,fusion,base,,,,,3,3968,5,5.0,5.0,0.0,20.08,20.08,16.08408,20.08,16.08408,0.0,0.0,801
+TUT,knn_query,floor,reference,FC,fusion,base,2.0,central,hard,,3,3968,5,5.0,5.0,1.0,20.08,20.08,16.08408,20.08,16.08408,0.0,0.0,801
+TUT,knn_query,floor,extended,FG,embedding,global,,,,,3,256,5,5.0,5.0,0.0,1.52,1.52,1.21752,20.08,16.08408,0.0,0.0,801
+TUT,knn_query,floor,extended,FC,embedding,overlap0.25,10.0,central,hard,,3,256,5,5.0,5.0,1.0,1.5160449438202248,1.52,1.214352,20.08,16.08408,0.0,0.0,801

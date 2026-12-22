@@ -1,0 +1,9 @@
+dataset,task,config,n_clients,local_rounds,rounds_or_cycles,best_cycle,trees_per_output_cycle_selected,trees_per_output_max,trees_CG,fraction_of_max_%,cycles_ref,best_cycle_ref,trees_per_output_cycle_selected_ref,trees_per_output_ref
+DLULIB,coordinates,cyclic cycles=60 local_rounds=2,5,2,60,12,120,600.0,600.0,20.0,12,12,120,120.0
+DLULIB,floor,cyclic cycles=40 local_rounds=2,5,2,40,17,170,400.0,400.0,42.5,12,12,120,120.0
+SODIndoorLoc,coordinates,cyclic cycles=34 local_rounds=2,6,2,34,24,288,408.0,400.0,70.58823529411765,12,12,144,144.0
+TUJI,coordinates,cyclic cycles=40 local_rounds=2,5,2,40,36,360,400.0,400.0,90.0,12,12,120,120.0
+TUT,coordinates,cyclic cycles=30 local_rounds=2,5,2,30,17,170,300.0,300.0,56.666666666666664,12,12,120,120.0
+TUT,floor,cyclic cycles=80 local_rounds=1,5,1,80,16,80,400.0,400.0,20.0,12,12,60,60.0
+UJIIndoorLoc,coordinates,cyclic cycles=80 local_rounds=2,5,2,80,14,140,800.0,800.0,17.5,12,11,110,120.0
+UJIIndoorLoc,floor,cyclic cycles=120 local_rounds=1,5,1,120,79,395,600.0,600.0,65.83333333333333,12,3,15,60.0

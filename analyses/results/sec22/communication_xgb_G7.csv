@@ -1,0 +1,17 @@
+dataset,task,strategy,K,comm_MB,best_round,n_models
+DLULIB,coordinates,FG,,55.75422,12.0,
+DLULIB,coordinates,FC,3.0,71.46108,,3.0
+DLULIB,floor,FG,,13.45662,12.0,
+DLULIB,floor,FC,4.0,24.10656,,4.0
+SODIndoorLoc,coordinates,FG,,31.73832,12.0,
+SODIndoorLoc,coordinates,FC,8.0,16.40244,,8.0
+TUJI,coordinates,FG,,54.9927,12.0,
+TUJI,coordinates,FC,4.0,81.11736,,4.0
+TUT,coordinates,FG,,29.11752,12.0,
+TUT,coordinates,FC,8.0,99.30972,,8.0
+TUT,floor,FG,,20.3229,12.0,
+TUT,floor,FC,4.0,45.30396,,4.0
+UJIIndoorLoc,coordinates,FG,,18.77028,11.0,
+UJIIndoorLoc,coordinates,FC,7.0,17.550204,,7.0
+UJIIndoorLoc,floor,FG,,1.4925,3.0,
+UJIIndoorLoc,floor,FC,9.0,2.7152039999999995,,8.0

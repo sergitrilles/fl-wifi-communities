@@ -1,5 +1,0 @@
-dataset,bloque,tarea,conjunto,estrategia,familia,entrenamiento,K,router,inferencia,tau,k_vecinos,bytes_consulta_enviada,n_clientes_total,clientes_participantes_media,clientes_participantes_min,zonas_consultadas_media,KB_consulta_real_media,KB_consulta_real_P95,MB_test_real_total,KB_consulta_actual,MB_test_actual_total,KB_router_federado_actual,KB_router_federado_real,n_test
-SODIndoorLoc,knn_consulta,coordenadas,referencia,FG,fusion,base,,,,,31,1388,6,6.0,6.0,0.0,12.792,12.792,47.07456,12.792,47.07456,0.0,0.0,3680
-SODIndoorLoc,knn_consulta,coordenadas,referencia,FC,fusion,base,8.0,central,duro,,31,1388,6,1.8190217391304349,1.0,1.0,3.878154347826087,6.396,14.271608,12.792,47.07456,0.0,0.0,3680
-SODIndoorLoc,knn_consulta,coordenadas,ampliada,FG,fusion,global,,,,,31,1388,6,6.0,6.0,0.0,12.792,12.792,47.07456,12.792,47.07456,0.0,0.0,3680
-SODIndoorLoc,knn_consulta,coordenadas,ampliada,FC,fusion,base,5.0,central,umbral,0.6,31,1388,6,2.620923913043478,1.0,1.0,5.587809782608696,12.792,20.56314,12.792,47.07456,0.0,0.0,3680

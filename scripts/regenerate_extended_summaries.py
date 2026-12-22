@@ -1,13 +1,13 @@
-"""Rebuild the section 20 summary tables of a run from its results log (ampliaciones/resultados.jsonl).
+"""Rebuild the section 20 summary tables of a run from its results log (extended/results.jsonl).
 
 The notebooks write these tables in section 20. When section 21 later adds configurations to the log (for
 instance the reference-equivalent ones), the tables written before are out of date. This script applies the
 same selection rules as the notebooks (last log line per key, seed 42, best validation metric) to the complete
 log and rewrites:
 
-    ampliaciones/todas_las_configuraciones.csv
-    ampliaciones/resumen_mejores.csv           (reference rows are kept, extension rows are recomputed)
-    ampliaciones/variantes_zona_<task>.csv
+    extended/all_configs.csv
+    extended/summary_best.csv           (reference rows are kept, extension rows are recomputed)
+    extended/variants_zone_<task>.csv
 
 Usage:
     python scripts/regenerate_extended_summaries.py --results results
@@ -20,7 +20,7 @@ import os
 import pandas as pd
 
 RANDOM_SEED = 42
-SELECTION_KEY = {"coordenadas": ("RMSE", "minimize"), "planta": ("FDR", "maximize")}
+SELECTION_KEY = {"coordinates": ("RMSE", "minimize"), "floor": ("FDR", "maximize")}
 
 
 def load_log(path):
@@ -28,8 +28,8 @@ def load_log(path):
     with open(path, encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
-            reg[r["clave"]] = r          # same rule as AMP_REG: the last line of a key wins, first position kept
-    return pd.DataFrame([r for r in reg.values() if r.get("tipo") != "HP" and "modelo" in r])
+            reg[r["key"]] = r          # same rule as EXT_REG: the last line of a key wins, first position kept
+    return pd.DataFrame([r for r in reg.values() if r.get("kind") != "HP" and "model" in r])
 
 
 def best_row(sub, task):
@@ -41,9 +41,9 @@ def best_row(sub, task):
     return sub.loc[i]
 
 
-def final_selection(amp):
+def final_selection(ext):
     rows = []
-    for (_, task, _), sub in amp.groupby(["modelo", "tarea", "estrategia"]):
+    for (_, task, _), sub in ext.groupby(["model", "task", "strategy"]):
         r = best_row(sub, task)
         if r is not None:
             rows.append(r)
@@ -58,66 +58,66 @@ def same(col, value):
     return col == value
 
 
-def extension_rows(amp):
-    base = amp[amp["semilla"] == RANDOM_SEED]
+def extension_rows(ext):
+    base = ext[ext["seed"] == RANDOM_SEED]
     out = []
     for _, r in final_selection(base).iterrows():
-        key, _ = SELECTION_KEY[r["tarea"]]
-        cfg = f"{r['familia']} | {r['entrenamiento']}"
-        if r["estrategia"] in ("CC", "FC"):
-            cfg += f" | {r['router']}/{r['inferencia']}"
-        reps = amp[(amp["modelo"] == r["modelo"]) & (amp["tarea"] == r["tarea"]) & (amp["estrategia"] == r["estrategia"]) &
-                   (amp["familia"] == r["familia"]) & (amp["entrenamiento"] == r["entrenamiento"]) &
-                   same(amp["K"], r["K"]) & same(amp["router"], r["router"]) & same(amp["inferencia"], r["inferencia"])]
+        key, _ = SELECTION_KEY[r["task"]]
+        cfg = f"{r['family']} | {r['training']}"
+        if r["strategy"] in ("CC", "FC"):
+            cfg += f" | {r['router']}/{r['inference']}"
+        reps = ext[(ext["model"] == r["model"]) & (ext["task"] == r["task"]) & (ext["strategy"] == r["strategy"]) &
+                   (ext["family"] == r["family"]) & (ext["training"] == r["training"]) &
+                   same(ext["K"], r["K"]) & same(ext["router"], r["router"]) & same(ext["inference"], r["inference"])]
         t = reps[f"test_{key}"]
-        out.append({"modelo": r["modelo"], "tarea": r["tarea"], "estrategia": r["estrategia"], "origen": "extension",
+        out.append({"model": r["model"], "task": r["task"], "strategy": r["strategy"], "origin": "extension",
                     "config": cfg, "K": r["K"], **{c: r[c] for c in r.index if c.startswith(("val_", "test_"))},
-                    f"test_{key}_media_semillas": float(t.mean()), f"test_{key}_sd_semillas": float(t.std(ddof=0)),
-                    "n_semillas": int(len(t)), "comm_MB": r.get("comm_MB")})
+                    f"test_{key}_mean_seeds": float(t.mean()), f"test_{key}_sd_seeds": float(t.std(ddof=0)),
+                    "n_seeds": int(len(t)), "comm_MB": r.get("comm_MB")})
     return pd.DataFrame(out)
 
 
-def zone_variants(amp, task):
+def zone_variants(ext, task):
     key, direction = SELECTION_KEY[task]
-    sub = amp[(amp["semilla"] == RANDOM_SEED) & (amp["tarea"] == task) & amp["estrategia"].isin(["CC", "FC"])].copy()
+    sub = ext[(ext["seed"] == RANDOM_SEED) & (ext["task"] == task) & ext["strategy"].isin(["CC", "FC"])].copy()
     if sub.empty:
         return None
-    sub["variante"] = (sub["entrenamiento"] + " / " + sub["router"].fillna("-") + " / " +
-                       sub["inferencia"].fillna("-").str.replace(r"@.*", "", regex=True))
+    sub["variant"] = (sub["training"] + " / " + sub["router"].fillna("-") + " / " +
+                       sub["inference"].fillna("-").str.replace(r"@.*", "", regex=True))
     rows = []
-    for (m, e, v), g in sub.groupby(["modelo", "estrategia", "variante"]):
+    for (m, e, v), g in sub.groupby(["model", "strategy", "variant"]):
         r = best_row(g, task)
-        rows.append({"modelo": m, "estrategia": e, "variante": v, f"val_{key}": r[f"val_{key}"],
+        rows.append({"model": m, "strategy": e, "variant": v, f"val_{key}": r[f"val_{key}"],
                      f"test_{key}": r[f"test_{key}"], "K": r["K"]})
     return pd.DataFrame(rows)
 
 
 def regenerate(run):
-    amp_dir = os.path.join(run, "ampliaciones")
-    amp = load_log(os.path.join(amp_dir, "resultados.jsonl"))
-    amp.drop(columns=["fam"]).to_csv(os.path.join(amp_dir, "todas_las_configuraciones.csv"), index=False)
+    ext_dir = os.path.join(run, "extended")
+    ext = load_log(os.path.join(ext_dir, "results.jsonl"))
+    ext.drop(columns=["fam"]).to_csv(os.path.join(ext_dir, "all_configs.csv"), index=False)
 
-    path = os.path.join(amp_dir, "resumen_mejores.csv")
+    path = os.path.join(ext_dir, "summary_best.csv")
     old = pd.read_csv(path)
-    ref = old[old["origen"] == "referencia"].copy()
+    ref = old[old["origin"] == "reference"].copy()
     ref["config"] = "original pipeline"
-    new = pd.concat([ref, extension_rows(amp)], ignore_index=True)
+    new = pd.concat([ref, extension_rows(ext)], ignore_index=True)
     new = new[[c for c in old.columns if c in new.columns] + [c for c in new.columns if c not in old.columns]]
     new.to_csv(path, index=False)
 
     for task in SELECTION_KEY:
-        z = zone_variants(amp, task)
-        if z is not None and os.path.exists(os.path.join(amp_dir, f"variantes_zona_{task}.csv")):
-            z.to_csv(os.path.join(amp_dir, f"variantes_zona_{task}.csv"), index=False)
-    return len(amp)
+        z = zone_variants(ext, task)
+        if z is not None and os.path.exists(os.path.join(ext_dir, f"variants_zone_{task}.csv")):
+            z.to_csv(os.path.join(ext_dir, f"variants_zone_{task}.csv"), index=False)
+    return len(ext)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results")
     args = ap.parse_args()
-    for run in sorted(glob.glob(os.path.join(args.results, "*", "pipeline_integrado", "*", ""))):
-        if os.path.exists(os.path.join(run, "ampliaciones", "resultados.jsonl")):
+    for run in sorted(glob.glob(os.path.join(args.results, "*", "pipeline", "*", ""))):
+        if os.path.exists(os.path.join(run, "extended", "results.jsonl")):
             print(f"{run}: {regenerate(run)} configurations")
 
 

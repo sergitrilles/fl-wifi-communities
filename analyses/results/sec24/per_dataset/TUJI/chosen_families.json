@@ -1,0 +1,135 @@
+{
+ "knn|coordinates|FG": {
+  "fam": {
+   "kind": "embedding"
+  },
+  "training": "global",
+  "K": null,
+  "router": null,
+  "inference": null,
+  "tau": null,
+  "family": "embedding",
+  "val": 2.999980005314757,
+  "test": 3.128810610875524
+ },
+ "knn|coordinates|CC": {
+  "fam": null,
+  "training": "overlap0.5",
+  "K": 7,
+  "router": "central",
+  "inference": "hard",
+  "tau": null,
+  "family": "central",
+  "val": 3.325743684378554,
+  "test": 3.419977778921368
+ },
+ "knn|coordinates|FC": {
+  "fam": {
+   "kind": "embedding"
+  },
+  "training": "overlap0.5",
+  "K": 9,
+  "router": "central",
+  "inference": "hard",
+  "tau": null,
+  "family": "embedding",
+  "val": 2.9054882977702152,
+  "test": 3.0389310437672066
+ },
+ "xgboost|coordinates|FG": {
+  "fam": {
+   "kind": "cyclic",
+   "cycles": 24,
+   "order": "fixed",
+   "params": {
+    "local_rounds": 4
+   }
+  },
+  "training": "global",
+  "K": null,
+  "router": null,
+  "inference": null,
+  "tau": null,
+  "family": "cyclic|cycles=24|lr=4|fixed",
+  "val": 2.9443739829934628,
+  "test": 3.0208727711075953
+ },
+ "xgboost|coordinates|CC": {
+  "fam": null,
+  "training": "overlap0.25",
+  "K": 4,
+  "router": "central",
+  "inference": "threshold@0.5",
+  "tau": 0.5,
+  "family": "central",
+  "val": 2.2709710727719425,
+  "test": 2.3918483869876472
+ },
+ "xgboost|coordinates|FC": {
+  "fam": {
+   "kind": "cyclic",
+   "cycles": 24,
+   "order": "fixed",
+   "params": {
+    "local_rounds": 4
+   }
+  },
+  "training": "overlap0.25",
+  "K": 4,
+  "router": "central",
+  "inference": "threshold@0.5",
+  "tau": 0.5,
+  "family": "cyclic|cycles=24|lr=4|fixed",
+  "val": 2.644007161749104,
+  "test": 2.7805848479327433
+ },
+ "mlp|coordinates|FG": {
+  "fam": {
+   "kind": "fedopt",
+   "algorithm": "FedAvgM",
+   "options": {
+    "beta": 0.5
+   },
+   "E": 5,
+   "fraction": 1.0
+  },
+  "training": "global",
+  "K": null,
+  "router": null,
+  "inference": null,
+  "tau": null,
+  "family": "FedAvgM(beta=0.5)|E=5|frac=1.0",
+  "val": 3.0017758427948587,
+  "test": 3.142552720367405
+ },
+ "mlp|coordinates|CC": {
+  "fam": null,
+  "training": "base",
+  "K": 5,
+  "router": "central",
+  "inference": "threshold@0.6",
+  "tau": 0.6,
+  "family": "central",
+  "val": 2.813820165041418,
+  "test": 2.8398214311890726
+ },
+ "mlp|coordinates|FC": {
+  "fam": {
+   "kind": "fedopt",
+   "algorithm": "FedAvgM",
+   "options": {
+    "beta": 0.5
+   },
+   "E": 5,
+   "fraction": 1.0
+  },
+  "training": "overlap0.25",
+  "K": 2,
+  "router": "federated",
+  "inference": "threshold@0.7",
+  "tau": 0.7,
+  "family": "FedAvgM(beta=0.5)|E=5|frac=1.0",
+  "val": 2.8585449831705096,
+  "test": 2.9495732279677105
+ }
+}

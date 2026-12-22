@@ -28,19 +28,19 @@ def coord_table(m, loc, sig):
         if i:
             out.append("\\midrule")
         for j, (mod, lab) in enumerate(MODELS):
-            rows = [m.loc[(ds, "coordenadas", mod, s)] for s in STRATS]
+            rows = [m.loc[(ds, "coordinates", mod, s)] for s in STRATS]
             best = min(round(r.RMSE, 2) for r in rows)
             cells = []
             for s, r in zip(STRATS, rows):
                 v = f"{r.RMSE:.2f}"
                 if round(r.RMSE, 2) == best:
                     v = f"\\textbf{{{v}}}"
-                v += star(sig, "II", ds, "coordenadas", mod, s)
+                v += star(sig, "II", ds, "coordinates", mod, s)
                 v += f" / {r.ME:.2f}"
                 if s in ("CC", "FC"):
                     v += f" ({int(r.K)})"
                 cells.append(v)
-            cells += [f"{loc.loc[(ds, 'coordenadas', mod, s)].RMSE:.2f}" for s in LOCALS]
+            cells += [f"{loc.loc[(ds, 'coordinates', mod, s)].RMSE:.2f}" for s in LOCALS]
             out.append(f"{NAME.get(ds, ds) if j == 0 else ''} & {lab} & " + " & ".join(cells) + " \\\\")
     return out
 
@@ -51,18 +51,18 @@ def floor_table(m, loc, sig):
         if i:
             out.append("\\midrule")
         for j, (mod, lab) in enumerate(MODELS):
-            rows = [m.loc[(ds, "planta", mod, s)] for s in STRATS]
+            rows = [m.loc[(ds, "floor", mod, s)] for s in STRATS]
             best = max(round(r.FDR * 100, 2) for r in rows)
             cells = []
             for s, r in zip(STRATS, rows):
                 v = f"{r.FDR * 100:.2f}"
                 if round(r.FDR * 100, 2) == best:
                     v = f"\\textbf{{{v}}}"
-                v += star(sig, "III", ds, "planta", mod, s)
+                v += star(sig, "III", ds, "floor", mod, s)
                 if s in ("CC", "FC"):
                     v += f" ({int(r.K)})"
                 cells.append(v)
-            cells += [f"{loc.loc[(ds, 'planta', mod, s)].FDR * 100:.2f}" for s in LOCALS]
+            cells += [f"{loc.loc[(ds, 'floor', mod, s)].FDR * 100:.2f}" for s in LOCALS]
             out.append(f"{ds if j == 0 else ''} & {lab} & " + " & ".join(cells) + " \\\\")
     return out
 
@@ -76,7 +76,7 @@ def oracle_table(m):
         for mod, lab, s in [("knn", "KNN", "CC"), ("xgboost", "XGBoost CC", "CC"),
                             ("xgboost", "XGBoost FC", "FC"), ("mlp", "MLP CC", "CC"),
                             ("mlp", "MLP FC", "FC")]:
-            r = m.loc[(ds, "coordenadas", mod, s)]
+            r = m.loc[(ds, "coordinates", mod, s)]
             d = (r.oracle / r.RMSE - 1) * 100
             sign = "$-$" if d < 0 else ""
             out.append(f"{NAME.get(ds, ds) if first else ''} & {lab} & {int(r.K)} & "
@@ -87,21 +87,21 @@ def oracle_table(m):
 
 def comm_table(c):
     """XGBoost and KNN: measured. MLP: analytic (number of parameters, rounds and clients)."""
-    c = c[(c.tarea == "coordenadas") & (c.origen == "referencia")]
+    c = c[(c.task == "coordinates") & (c.origin == "reference")]
     out = []
     for ds in DS:
         x = c[c.ds == ds]
 
         def g(mod, s, col):
-            return x[(x.modelo == mod) & (x.estrategia == s)][col].iloc[0]
+            return x[(x.model == mod) & (x.strategy == s)][col].iloc[0]
 
-        raw = x[x.estrategia == "CC"].datos_crudos_centralizados_MB.iloc[0]
-        out.append(f"{NAME.get(ds, ds)} & {g('xgboost', 'FG', 'comm_entrenamiento_MB'):.1f} & "
-                   f"{g('xgboost', 'FC', 'comm_entrenamiento_MB'):.1f} & "
-                   f"{g('mlp', 'FG', 'comm_entrenamiento_MB'):.0f} & "
-                   f"{g('mlp', 'FC', 'comm_entrenamiento_MB'):.0f} & "
-                   f"{g('knn', 'FG', 'kb_por_consulta'):.1f} & "
-                   f"{g('knn', 'FC', 'kb_por_consulta'):.1f} & {raw:.2f} \\\\")
+        raw = x[x.strategy == "CC"].raw_data_centralised_MB.iloc[0]
+        out.append(f"{NAME.get(ds, ds)} & {g('xgboost', 'FG', 'comm_training_MB'):.1f} & "
+                   f"{g('xgboost', 'FC', 'comm_training_MB'):.1f} & "
+                   f"{g('mlp', 'FG', 'comm_training_MB'):.0f} & "
+                   f"{g('mlp', 'FC', 'comm_training_MB'):.0f} & "
+                   f"{g('knn', 'FG', 'kb_per_query'):.1f} & "
+                   f"{g('knn', 'FC', 'kb_per_query'):.1f} & {raw:.2f} \\\\")
     return out
 
 
@@ -114,8 +114,8 @@ def extended_table(tables, sig):
         for j, (mod, lab) in enumerate(MODELS):
             cells = []
             for st in ["FG", "CC", "FC"]:
-                r = s[(s.modelo == mod) & (s.tarea == "coordenadas") & (s.estrategia == st)].iloc[0]
-                cells.append(f"{r.test_elegida:.2f}{star(sig, 'VI', ds, 'coordenadas', mod, st)}")
+                r = s[(s.model == mod) & (s.task == "coordinates") & (s.strategy == st)].iloc[0]
+                cells.append(f"{r.test_selected:.2f}{star(sig, 'VI', ds, 'coordinates', mod, st)}")
             out.append(f"{NAME.get(ds, ds) if j == 0 else ''} & {lab} & " + " & ".join(cells) + " \\\\")
     return out
 
@@ -130,7 +130,7 @@ def main():
     c = pd.read_csv(os.path.join(args.tables, "comm.csv"))
     loc = pd.read_csv(os.path.join(args.tables, "local.csv")).set_index(["ds", "task", "model", "strat"])
     sig = pd.read_csv(os.path.join(args.tables, "significance.csv"))
-    sig = sig.set_index(["table", "ds", "task", "model", "strat"]).asterisco_10000
+    sig = sig.set_index(["table", "ds", "task", "model", "strat"]).asterisk_10000
 
     parts = [("Table II: coordinates (RMSE / ME, K; RMSE of the local baselines)", coord_table(m, loc, sig)),
              ("Table III: floor detection rate (%)", floor_table(m, loc, sig)),

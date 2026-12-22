@@ -1,0 +1,11 @@
+dataset,seed_partition,K,overlap,samples_train,samples_extra_per_overlap
+TUJI,42,2,0.25,4454,417
+TUJI,7,2,0.25,4458,387
+TUJI,2024,2,0.25,4453,430
+TUJI,123,2,0.25,4447,376
+TUJI,999,2,0.25,4449,391
+UJIIndoorLoc,42,5,0.5,1313,41
+UJIIndoorLoc,7,5,0.5,1295,0
+UJIIndoorLoc,2024,5,0.5,1311,22
+UJIIndoorLoc,123,5,0.5,1299,1
+UJIIndoorLoc,999,5,0.5,1316,2

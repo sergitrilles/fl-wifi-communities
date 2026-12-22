@@ -1,0 +1,5 @@
+dataset,block,task,config_set,strategy,family,training,K,router,inference,tau,k_neighbours,bytes_query_sent,n_clients_total,clients_participants_mean,clients_participants_min,zones_queried_mean,KB_query_real_mean,KB_query_real_P95,MB_test_real_total,KB_query_actual,MB_test_actual_total,KB_router_federated_actual,KB_router_federated_real,n_test
+SODIndoorLoc,knn_query,coordinates,reference,FG,fusion,base,,,,,31,1388,6,6.0,6.0,0.0,12.792,12.792,47.07456,12.792,47.07456,0.0,0.0,3680
+SODIndoorLoc,knn_query,coordinates,reference,FC,fusion,base,8.0,central,hard,,31,1388,6,1.8190217391304349,1.0,1.0,3.878154347826087,6.396,14.271608,12.792,47.07456,0.0,0.0,3680
+SODIndoorLoc,knn_query,coordinates,extended,FG,fusion,global,,,,,31,1388,6,6.0,6.0,0.0,12.792,12.792,47.07456,12.792,47.07456,0.0,0.0,3680
+SODIndoorLoc,knn_query,coordinates,extended,FC,fusion,base,5.0,central,threshold,0.6,31,1388,6,2.620923913043478,1.0,1.0,5.587809782608696,12.792,20.56314,12.792,47.07456,0.0,0.0,3680

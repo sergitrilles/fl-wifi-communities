@@ -1,5 +1,0 @@
-dataset,bloque,tarea,conjunto,estrategia,familia,entrenamiento,K,router,inferencia,tau,k_vecinos,bytes_consulta_enviada,n_clientes_total,clientes_participantes_media,clientes_participantes_min,zonas_consultadas_media,KB_consulta_real_media,KB_consulta_real_P95,MB_test_real_total,KB_consulta_actual,MB_test_actual_total,KB_router_federado_actual,KB_router_federado_real,n_test
-TUJI,knn_consulta,coordenadas,referencia,FG,fusion,base,,,,,7,1240,5,5.0,5.0,0.0,7.04,7.04,18.76864,7.04,18.76864,0.0,0.0,2666
-TUJI,knn_consulta,coordenadas,referencia,FC,fusion,base,7.0,central,duro,,7,1240,5,5.0,5.0,1.0,7.04,7.04,18.76864,7.04,18.76864,0.0,0.0,2666
-TUJI,knn_consulta,coordenadas,ampliada,FG,embedding,global,,,,,7,256,5,5.0,5.0,0.0,2.12,2.12,5.65192,7.04,18.76864,0.0,0.0,2666
-TUJI,knn_consulta,coordenadas,ampliada,FC,embedding,solape0.5,9.0,central,duro,,7,256,5,5.0,5.0,1.0,2.12,2.12,5.65192,7.04,18.76864,0.0,0.0,2666

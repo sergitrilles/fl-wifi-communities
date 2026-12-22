@@ -1,0 +1,22 @@
+model,task,strategy,origin,config,rounds_config,epochs_local,best_round_FG,n_models_zone,comm_training_MB,kb_per_query,raw_data_centralised_MB
+knn,coordinates,FG,reference,fusion | global,0,,,,0.0,7.04,0.0
+knn,coordinates,FG,selected,embedding | global,0,,,,0.0,7.04,0.0
+knn,coordinates,CC,reference,central | base,0,,,7.0,0.0,0.0,5.52296
+knn,coordinates,CC,selected,central | overlap0.5,0,,,7.0,0.0,0.0,5.52296
+knn,coordinates,FC,reference,fusion | base,0,,,7.0,0.0,7.04,0.0
+knn,coordinates,FC,selected,embedding | overlap0.5,0,,,9.0,0.0,7.04,0.0
+xgboost,coordinates,FG,reference,cyclic|cycles=12|lr=2|random | global,12,,12.0,,54.9927,0.0,0.0
+xgboost,coordinates,FG,selected,cyclic|cycles=24|lr=4|fixed | global,24,,20.0,,396.30252,0.0,0.0
+xgboost,coordinates,CC,reference,central | base,0,,,2.0,0.0,0.0,5.52296
+xgboost,coordinates,CC,selected,central | overlap0.25,0,,,4.0,0.0,0.0,5.52296
+xgboost,coordinates,FC,reference,cyclic|cycles=12|lr=2|random | base,12,,,4.0,81.11736,0.0,0.0
+xgboost,coordinates,FC,selected,cyclic|cycles=24|lr=4|fixed | overlap0.25,24,,,4.0,330.40139999999997,0.0,0.0
+mlp,coordinates,FG,reference,FedAvg()|E=2|frac=1.0 | global,40,2.0,40.0,,320.4128,0.0,0.0
+mlp,coordinates,FG,selected,FedAvgM(beta=0.5)|E=5|frac=1.0 | global,40,5.0,40.0,,320.4128,0.0,0.0
+mlp,coordinates,CC,reference,central | base,0,,,2.0,0.0,0.0,5.52296
+mlp,coordinates,CC,selected,central | base,0,,,5.0,0.0,0.0,5.52296
+mlp,coordinates,FC,reference,FedAvg()|E=2|frac=1.0 | base,40,2.0,,2.0,640.8256,0.0,0.0
+mlp,coordinates,FC,selected,FedAvgM(beta=0.5)|E=5|frac=1.0 | overlap0.25,40,5.0,,2.0,640.8256,7.08,0.0
+knn,coordinates,CG,reference,centralised,0,,,,0.0,0.0,5.52296
+xgboost,coordinates,CG,reference,centralised,0,,,,0.0,0.0,5.52296
+mlp,coordinates,CG,reference,centralised,0,,,,0.0,0.0,5.52296
