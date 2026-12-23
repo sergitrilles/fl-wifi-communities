@@ -55,7 +55,7 @@ conda activate fl-wifi
 
 or `pip install -r requirements.txt` in a Python 3.12 environment. Install the PyTorch build that matches your CUDA version to train the MLPs on GPU; they also run on CPU, more slowly.
 
-Use the pinned versions, scikit-learn in particular. The split and the K-means communities depend on it: with scikit-learn older than 1.7 the split is different and the numbers will not match. GPU training of the MLPs is not bit-for-bit deterministic, so small differences remain even with the same split.
+Use the pinned versions, scikit-learn in particular. The split and the K-means communities depend on it: with scikit-learn older than 1.7 the split is different and the numbers will not match. GPU training of the MLPs is not bit-for-bit deterministic, so small differences remain even with the same split. XGBoost results also depend on the library version: with a version other than 2.1.3, or a different split (a different folder name, see below), the numbers can differ noticeably.
 
 ## Running
 

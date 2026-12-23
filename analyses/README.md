@@ -66,7 +66,7 @@ The local baselines come in five variants:
 
 - **(a)** at the reference K with the hard central router; XGBoost uses `min_child_weight = 1`;
 - **(b)** LOCAL-COM with the same K, router, inference rule and τ as the extended FC, with LOCAL-DEV as the fallback model;
-- **(c)** local hyperparameters chosen on validation from a small grid;
+- **(c)** local hyperparameters chosen on validation from a small grid: for KNN, k in {1, 3, 5, 7, 11}, p in {1, 2} and uniform or distance weights (20 combinations, against 36 in the reference search); for XGBoost, 16 combinations of depth, `min_child_weight`, number of trees and learning rate; for the MLP, 4 combinations of hidden layers and learning rate;
 - **(d)** as (b), but each (community, device) model is trained on the overlapped zone of the extended FC;
 - **(e)** as (d), with one local configuration chosen on validation from the grid of (c) plus a configuration that mirrors the extended FC.
 
