@@ -88,6 +88,8 @@ Main files in each folder:
 
 Section 20 also evaluates the configurations equivalent to the original pipeline (the reference federated family at the K chosen on validation, and the CC model at its K), so they are candidates in the final selection. `scripts/regenerate_extended_summaries.py` rebuilds the `extended/` tables from `results.jsonl` with the same selection rules as the notebooks.
 
+Ties on validation are broken in two ways. Section 20 (`extended/summary_best.csv`) keeps the first configuration evaluated; section 21 (`paper/`) and the analyses in `analyses/` take the first row after `pandas.sort_values` with its default, non-stable sort. Eight dataset/model/task/strategy cells have a tie in the extended search: DLULIB KNN FC floor, DLULIB XGBoost CC floor, TUT KNN CC floor, TUT XGBoost CC floor, UJIIndoorLoc KNN CC and FC coordinates, UJIIndoorLoc KNN FC floor and UJIIndoorLoc MLP FC floor. Both rules give the same test value in seven of them. In DLULIB XGBoost CC floor they do not: `summary_best.csv` has K = 3 with threshold 0.6 (98.74 % test FDR), while section 21 and `analyses/results/sec22/extended_selection.csv` use K = 4 with threshold 0.9 (99.51 %). The paper reports the section 21 choice.
+
 ## Paper tables
 
 ```
