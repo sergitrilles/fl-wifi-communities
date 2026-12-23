@@ -134,7 +134,7 @@ def main():
     pd.DataFrame(ksweep).to_csv(os.path.join(args.out, "ksweep.csv"), index=False)
     local_baselines(args.analyses).to_csv(os.path.join(args.out, "local.csv"), index=False)
     t = pd.read_csv(os.path.join(args.analyses, "sec24", "tables_10000.csv"))
-    t = t[t.table.isin(["II", "III", "VI"])]
+    t = t[t.table.isin(["II", "III", "S6"])]
     t = t.assign(strat=t.cell.str[:2]).rename(columns={"table": "table", "dataset": "ds", "task": "task", "model": "model"})
     t[["table", "ds", "task", "model", "strat", "comparison", "estimate", "ci_low", "ci_high", "p_bootstrap",
        "asterisk_10000"]].to_csv(os.path.join(args.out, "significance.csv"), index=False)

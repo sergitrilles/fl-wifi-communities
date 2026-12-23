@@ -34,19 +34,19 @@ The datasets are not included. Download them from the original sources and put t
 | SODIndoorLoc | `Training_HCXY_All_30.csv`, `Testing_HCXY_All.csv` | Bi et al. (2022), [doi:10.1186/s43020-022-00086-y](https://doi.org/10.1186/s43020-022-00086-y); data: [github.com/renwudao24/SODIndoorLoc](https://github.com/renwudao24/SODIndoorLoc) |
 | DLULIB | `DLULIB.zip`, or `Training_DLULIB_Floor{1,2}_All_20.xlsx` and `Testing_DLULIB_Floor{1,2}.xlsx` | Nguyen-Huu et al. (2026), [doi:10.1016/j.dib.2026.113292](https://doi.org/10.1016/j.dib.2026.113292); data: [zenodo.org/records/19434712](https://zenodo.org/records/19434712) |
 
-`paper/check_files.csv` in each results folder lists the size and SHA-256 of every input file, so you can check that you have the same versions.
+`paper/check_files.csv` in each results folder lists the size and the first digits of the SHA-256 of every input file. The full hashes are in `data_checksums.sha256`, so you can check that you have the same versions.
 
 Subsets (see the paper for details):
 
 - TUT: the five devices with most fingerprints, five floors.
-- TUJI1: all fingerprints, one floor.
+- TUJI1: all fingerprints, one floor. The notebook, the analysis files and the `dataset` column of the CSV files call it `TUJI`; the results folder is `results/TUJI1/`.
 - UJIIndoorLoc: building 1, floors 0 and 1, devices 6, 7, 13, 14 and 17, duplicates removed, coordinates projected to UTM 30N.
 - SODIndoorLoc: HCXY building, raw acquisitions.
 - DLULIB: floors 1 and 2, five phone models.
 
 ## Environment
 
-The runs in the paper used Python 3.12.3 on Linux, with scikit-learn 1.10.0, XGBoost 2.1.3, Optuna 5.1.0 and PyTorch 2.7 (CUDA 12.8). The MLPs were trained on an NVIDIA RTX 5090 and XGBoost on CPU.
+The runs in the paper used Python 3.12.3 on Linux, with scikit-learn 1.10.0, XGBoost 2.1.3, Optuna 5.1.0 and PyTorch 2.7 (CUDA 12.8). The MLPs were trained on an NVIDIA RTX 5090 and XGBoost on CPU. `requirements.txt` pins the versions of the other packages too.
 
 ```
 conda env create -f environment.yml
@@ -66,7 +66,7 @@ jupyter nbconvert --to notebook --execute TUT.ipynb --output TUT_executed.ipynb
 
 or open the notebook and run all cells. Set `TARGET_GPU` and `XGB_DEVICE` in the first cell. A full run, sections 20 and 21 included, took between 50 and 85 minutes per dataset on our machine.
 
-Outputs go to `notebooks/results/<dataset>/pipeline/<signature>/`. The signature is a hash of the prepared data and the parameters (saved in `config_run.json`), so runs with different settings do not overwrite each other. If you get the same folder name as in `results/`, your split and configuration are the same as ours:
+Outputs go to `notebooks/results/<dataset>/pipeline/<signature>/`. The signature is a hash of the prepared data and the parameters (saved in `config_run.json`), so runs with different settings do not overwrite each other. `TARGET_GPU` is one of these parameters and was 1 in our runs: leave it at 1 to get the folder names below, even on a machine with one GPU (the notebook then falls back to the default device). If you get the same folder name as in `results/`, your split and configuration are the same as ours:
 
 | Dataset | Folder |
 |---|---|
@@ -75,6 +75,8 @@ Outputs go to `notebooks/results/<dataset>/pipeline/<signature>/`. The signature
 | UJIIndoorLoc | `42b4c0b531c790be` |
 | SODIndoorLoc | `7e4296224e0afc57` |
 | DLULIB | `6f76e6eba62dbc78` |
+
+The notebooks are distributed without outputs. The copies executed for the paper, with Spanish names and comments from before the code was translated, are kept under the git tag `executed-notebooks` (`notebooks/executed/`).
 
 Main files in each folder:
 
@@ -93,13 +95,13 @@ python scripts/collect_results.py --results results --out tables
 python scripts/latex_tables.py --tables tables
 ```
 
-The first script gathers the five datasets into a few CSV files, and the second writes the LaTeX rows of Tables II to VI. Point `--results` at `notebooks/results` to build them from your own runs.
+The first script gathers the five datasets into a few CSV files, and the second writes the LaTeX rows of Tables II and III and of supplement Tables S6 (extended search), S7 (routing against the oracle) and S8 (communication). Point `--results` at `notebooks/results` to build them from your own runs.
 
 Some values come from `analyses/results` (change it with `--analyses`):
 
 - the local baselines in Tables II and III (XGBoost with `min_child_weight = 1`);
-- the asterisks in Tables II, III and VI, from bootstrap intervals with 10000 resamples. The notebooks use 2000, and a few cells close to the limit change;
-- the measured traffic of XGBoost (all cycles) and KNN (clients and candidates that take part in each query) in Table V. The MLP traffic is analytic. `tables/comm.csv` keeps the estimates of the notebooks in the `*_formula` columns.
+- the asterisks in Tables II, III and S6, from bootstrap intervals with 10000 resamples. The notebooks use 2000, and a few cells close to the limit change;
+- the measured traffic of XGBoost (all cycles) and KNN (clients and candidates that take part in each query) in Table S8. The MLP traffic is analytic. `tables/comm.csv` keeps the estimates of the notebooks in the `*_formula` columns.
 
 The number of reference positions in Table I is in `analyses/results/sec24/positions_table1.csv`.
 

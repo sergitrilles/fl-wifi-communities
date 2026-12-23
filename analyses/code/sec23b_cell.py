@@ -1,5 +1,5 @@
 # ============================
-# 23b. SECTION 23b: extended configuration (Table VI, chosen on validation) versus the reference of the SAME strategy
+# 23b. SECTION 23b: extended configuration (Table S6, chosen on validation) versus the reference of the SAME strategy
 # ============================
 # Runs after the section 22 setup cell (PRED). Paired bootstrap by test reference position, 10000 resamples, seed 42.
 SEC23_DIR = os.path.join(dir_results, "sec23")

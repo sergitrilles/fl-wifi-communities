@@ -1,7 +1,7 @@
-"""Write the LaTeX rows of Tables II to VI from the output of collect_results.py.
+"""Write the LaTeX rows of Tables II and III and supplement Tables S6 to S8 from the output of collect_results.py.
 
 An asterisk means that the 95% bootstrap interval (10000 resamples) excludes zero: CC against CG and FC against FG in
-Tables II and III, and the extended against the reference configuration of the same strategy in Table VI.
+Tables II and III, and the extended against the reference configuration of the same strategy in Table S6.
 
 Usage:
     python scripts/latex_tables.py --tables tables --out tables/paper_tables.tex
@@ -115,7 +115,7 @@ def extended_table(tables, sig):
             cells = []
             for st in ["FG", "CC", "FC"]:
                 r = s[(s.model == mod) & (s.task == "coordinates") & (s.strategy == st)].iloc[0]
-                cells.append(f"{r.test_selected:.2f}{star(sig, 'VI', ds, 'coordinates', mod, st)}")
+                cells.append(f"{r.test_selected:.2f}{star(sig, 'S6', ds, 'coordinates', mod, st)}")
             out.append(f"{NAME.get(ds, ds) if j == 0 else ''} & {lab} & " + " & ".join(cells) + " \\\\")
     return out
 
@@ -134,10 +134,10 @@ def main():
 
     parts = [("Table II: coordinates (RMSE / ME, K; RMSE of the local baselines)", coord_table(m, loc, sig)),
              ("Table III: floor detection rate (%)", floor_table(m, loc, sig)),
-             ("Table IV: routing vs. oracle assignment", oracle_table(m)),
-             ("Table V: communication (XGBoost FG, FC and MLP FG, FC in MB; KNN FG, FC in KB per query; raw data in MB)",
+             ("Table S7: routing vs. oracle assignment", oracle_table(m)),
+             ("Table S8: communication (XGBoost FG, FC and MLP FG, FC in MB; KNN FG, FC in KB per query; raw data in MB)",
               comm_table(c)),
-             ("Table VI: validation-selected (extended) configuration, FG, CC and FC", extended_table(args.tables, sig))]
+             ("Table S6: validation-selected (extended) configuration, FG, CC and FC", extended_table(args.tables, sig))]
     with open(args.out, "w", encoding="utf-8") as f:
         for title, rows in parts:
             f.write(f"% {title}\n" + "\n".join(rows) + "\n\n")

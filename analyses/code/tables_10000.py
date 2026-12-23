@@ -1,4 +1,4 @@
-"""E2: every contrast that the article marks with an asterisk or counts (Tables II, III, VI and supplement S1-S4)
+"""Every contrast that the article marks with an asterisk or counts (Tables II and III and supplement Tables S1-S4 and S6)
 with 10000 resamples, next to its 2000-resample version.
 
 Inputs (all paired bootstraps by test reference position, seed 42):
@@ -66,9 +66,9 @@ coord, floor = (lambda d: d[d["task"] == "coordinates"]), (lambda d: d[d["task"]
 for table, f in (("II", coord), ("III", floor)):
     add(table, "CC (CC-CG)", f(ref[ref["comparison"] == "CC-CG"]))
     add(table, "FC (FC-FG)", f(ref[ref["comparison"] == "FC-FG"]))
-# Table VI: each extended FG/CC/FC against the reference of the same strategy (coordinates and floor)
+# Table S6: each extended FG/CC/FC against the reference of the same strategy (coordinates and floor)
 for strat in ("FG", "CC", "FC"):
-    add("VI", f"{strat}_ext", all_rows[all_rows["comparison"] == f"{strat}_ext-{strat}_ref"])
+    add("S6", f"{strat}_ext", all_rows[all_rows["comparison"] == f"{strat}_ext-{strat}_ref"])
 # S1: reference versus local baselines (XGBoost with min_child_weight = 1), coordinates and floor
 s1 = ref[((ref["model"] != "xgboost") & ref["comparison"].isin(["FG-LOCAL-DEV", "FC-LOCAL-COM"])) |
          ((ref["model"] == "xgboost") & ref["comparison"].isin(["FG-LOCAL-DEV_mcw1", "FC-LOCAL-COM_mcw1"]))]

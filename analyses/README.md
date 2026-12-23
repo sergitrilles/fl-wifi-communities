@@ -84,10 +84,10 @@ The top-level files of each folder join the five datasets (column `dataset`); `p
 
 | File | Content |
 |---|---|
-| `checks_G.csv` | Unrounded test metrics of every cell of Table II, next to the Table VI value. For CC and FC also the share of queries answered by the global fallback model, the communities without a model and the clients per community. |
+| `checks_G.csv` | Unrounded test metrics of every cell of Table II, next to the Table S6 value. For CC and FC also the share of queries answered by the global fallback model, the communities without a model and the clients per community. |
 | `routers_comparison.csv` | For each FC combination, the best result with each router family (central, fully federated, each federated router, oracle). |
 | `communication_xgb_G7.csv` | Training traffic (MB) of the reference XGBoost FG and FC. |
-| `extended_selection.csv` | The configuration chosen on validation for every cell of Table VI. |
+| `extended_selection.csv` | The configuration chosen on validation for every cell of Table S6. |
 | `baselines.csv` | LOCAL-DEV, LOCAL-COM, the centroid or majority floor of the routed community, and a global Extra Trees model. |
 | `baselines_xgb_mcw1.csv`, `bootstrap_baselines_xgb_mcw1.csv` | XGBoost LOCAL-DEV and LOCAL-COM with `min_child_weight = 1`, and their bootstrap against FG and FC. |
 | `bootstrap_strategies.csv` | CC−CG, FC−FG, FC−CC, FG−CG, FC−LOCAL-COM, FG−LOCAL-DEV and I = (FC−FG)−(CC−CG), for the reference and extended configurations. |
@@ -116,7 +116,7 @@ The top-level files of each folder join the five datasets (column `dataset`); `p
 | File | Content |
 |---|---|
 | `bootstrap_local_d_e.csv`, `grid_local_e.csv` | Extended FC against LOCAL-COM variants (b), (d) and (e), with (a) and (c) for reference, and the grid of (e). |
-| `tables_10000.csv`, `changes_2000_to_10000.csv` | Every cell of Tables II, III and VI and supplement tables S1–S4 that can carry an asterisk, with 2000 and 10000 resamples, and the contrasts whose classification changes. |
+| `tables_10000.csv`, `changes_2000_to_10000.csv` | Every cell of Tables II and III and supplement Tables S1–S4 and S6 that can carry an asterisk, with 2000 and 10000 resamples, and the contrasts whose classification changes. |
 | `lodo_refitted.csv`, `lodo_router_K.csv` | Leave one device out with the standardisation and K-means refitted without the device, and router accuracy on that device. |
 | `stability_local.csv`, `overlap_stability.csv`, `chosen_families.json` | The favourable comparisons with the local baselines repeated on the extra partitions; the seed-42 row repeats the procedure on the original partition as a check. |
 | `seeds_ddof1.csv`, `extra_iii_seeds_ddof1.csv`, `extra_iii_threshold_per_seed.txt` | Standard deviation across seeds with `ddof = 0` and `ddof = 1`. When the chosen configuration uses threshold inference, τ is chosen again in each seed and seeds where it changed are dropped, so eight extended configurations have fewer than three seeds. |
